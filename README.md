@@ -2,6 +2,8 @@
 
 **Live site:** https://papertrail.bojanamitrovic.com
 
+**Status:** prototype. Local experts and a lawyer have not checked it yet. Always confirm in the official record before you publish.
+
 Paper Trail Abroad helps reporters at small local U.S. newsrooms follow a money or company trail into another country's public records. You do not need a translator, a lawyer or a research team.
 
 The site walks you step by step: from the lead you have (a company name, a person, an address) to a real record in a foreign register. For each record it explains, in plain English, what the record means, what it does **not** prove, and what you can safely write.
