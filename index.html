@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paper Trail Abroad</title>
+<meta name="description" content="A free guide for U.S. journalists to find, read and verify public records abroad. Prototype: Montenegro.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1420);--ink:light-dark(#16233b,#e6ebf5);--soft:light-dark(#5a6680,#9aa6bf);--line:light-dark(#d9dfeb,#26324a);--zone:light-dark(#f1f4fa,#151d2d);--blue:light-dark(#1f3a8a,#8fb0ff);--red:light-dark(#c8342a,#ff7a6e);--strip:light-dark(#16233b,#0a0f18);--paper:light-dark(#fbfaf6,#121a28)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.2vw,34px);margin-bottom:10px}h3{font-size:20px}
+a{color:var(--blue)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.strip{background:var(--strip);color:#fff;padding:28px max(5vw,16px) 30px}
+.strip p{color:#c9d3e8;max-width:62ch;margin:10px 0 0}
+.strip .countries{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.strip .countries span,.strip .countries a{text-decoration:none;font-size:14px;padding:4px 10px;border-radius:99px;border:1px solid #3a4a6b;color:#c9d3e8}
+.strip .countries a{color:#fff;border-color:#8fa3c8}.strip .countries a:hover{border-color:#fff}.strip .countries .on{border-color:#ff7a6e;color:#fff}
+.stamp{display:inline-block;border:2px solid #ff7a6e;color:#ff7a6e;padding:2px 10px;border-radius:4px;font:600 13px "IBM Plex Sans Condensed",sans-serif;transform:rotate(-3deg);margin-bottom:12px}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+.nav a{flex:none;text-decoration:none;color:var(--ink);padding:10px 14px;border-radius:6px;font-weight:500}.nav a:hover{background:var(--zone)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+html{scroll-padding-top:72px}
+.finder{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:start}
+@media(max-width:800px){.finder{grid-template-columns:minmax(0,1fr)}}
+.leads{display:grid;gap:8px}
+.leads button{all:unset;cursor:pointer;display:block;padding:14px 16px;border:1px solid var(--line);border-radius:8px;min-height:44px;background:var(--bg)}
+.leads button b{display:block;font-size:17px}.leads button span{color:var(--soft);font-size:14px}
+.leads button[aria-pressed=true]{border-color:var(--blue);background:var(--zone);box-shadow:inset 4px 0 0 var(--blue)}
+.leads button:focus-visible,input:focus-visible,.mk:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.route{border:1px solid var(--line);border-radius:10px;background:var(--zone);padding:22px;position:relative}
+.route ol{margin:12px 0 0;padding-left:22px}.route li{margin:8px 0}
+.route .where{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{display:inline-block;padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:var(--bg);font-size:14px;white-space:nowrap}
+.chip.r{border-color:var(--red);color:var(--red)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.card header{background:var(--zone);padding:16px 18px;border-bottom:1px solid var(--line)}
+.card header small{color:var(--soft);display:block;margin-top:4px}
+.card .b{padding:16px 18px;flex:1}.card dl{margin:0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:6px 10px;font-size:15px}
+.card dt{color:var(--soft)}.card dd{margin:0}
+.card .warn{margin-top:12px;padding:10px 12px;border-left:3px solid var(--red);background:var(--zone);font-size:15px}
+.card .down{margin-top:10px;padding:10px 12px;border-left:3px solid var(--soft);background:var(--zone);font-size:15px}.card .down ol{margin:6px 0 0;padding-left:1.2em}
+.zone{background:var(--zone)}
+.reader{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:24px;align-items:start}
+@media(max-width:860px){.reader{grid-template-columns:minmax(0,1fr)}}
+.doc{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:22px 22px 18px;box-shadow:0 1px 0 var(--line)}
+.doc .dh{text-align:center;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:6px}
+.doc .dh b{display:block;font-size:15px;letter-spacing:.04em;text-transform:uppercase}.doc .dh small{color:var(--soft)}
+.doc .row{display:grid;grid-template-columns:2.2em minmax(0,11em) minmax(0,1fr);gap:8px;align-items:baseline;padding:8px 0;border-bottom:1px dashed var(--line)}
+.doc .row .k{color:var(--soft);font-size:14px}.doc .row .v{font-weight:500}
+.mk{all:unset;cursor:pointer;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--red);color:var(--red);font:600 13px "IBM Plex Sans Condensed",sans-serif}
+.mk[aria-pressed=true]{background:var(--red);color:var(--bg)}
+.notes{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.notes li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);transition:border-color .15s}
+.notes li .n{font:600 16px "IBM Plex Sans Condensed",sans-serif;color:var(--red)}
+.notes li.on{border-color:var(--red);box-shadow:inset 4px 0 0 var(--red)}
+.notes li p{margin:0;font-size:15px}
+.safe{margin:6px 0 0;font-size:14px;color:var(--blue)}.safe b{font-weight:600}
+.paste{margin-top:28px;border:1px solid var(--line);border-radius:10px;padding:20px;background:var(--bg)}
+.paste textarea{display:block;width:100%;min-height:150px;margin:10px 0;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--zone);color:var(--ink)}
+.paste textarea:focus-visible,.paste button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.paste .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.paste button{font:500 15px "IBM Plex Sans",sans-serif;padding:10px 16px;min-height:44px;border-radius:8px;border:1px solid var(--blue);background:var(--bg);color:var(--blue);cursor:pointer}
+.pout{display:grid;gap:8px;margin-top:14px}.pout .hit{padding:10px 12px;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:8px;background:var(--bg)}
+.pout .hit p{margin:4px 0 0;font-size:15px}.pout .hit .src{font:14px ui-monospace,Menlo,Consolas,monospace;color:var(--soft);overflow-wrap:anywhere}
+.access{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:16px}
+.access div{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg)}
+.access h3{font-size:17px;margin-bottom:6px}.access p{margin:0;font-size:15px}
+.access div.g{border-left:3px solid var(--red)}
+.search{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 16px}
+input[type=search]{font:16px "IBM Plex Sans",sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:min(100%,420px);min-height:44px}
+table{border-collapse:collapse;width:100%;background:var(--bg)}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--soft);font-weight:500}td:first-child{font-weight:600;white-space:nowrap}
+.empty{color:var(--soft);padding:14px 0}
+.traps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.trap{border-top:3px solid var(--red);padding:14px 2px 4px}.trap p{margin:6px 0 0;color:var(--soft)}
+.steps{max-width:760px}.steps .s{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.steps .n{font:600 28px "IBM Plex Sans Condensed",sans-serif;color:var(--blue)}
+.note{font-size:14px;color:var(--soft)}
+footer{border-top:1px solid var(--line)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft);font-weight:400}.stack td:empty{display:none}.doc .row{grid-template-columns:2.2em minmax(0,1fr)}.doc .row .v{grid-column:2}}
+@media(prefers-reduced-motion:no-preference){.route{animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body><div role="note" style="background:light-dark(#fff4d6,#3a2e0c);color:light-dark(#5a3d00,#ffe3a1);border-bottom:2px solid light-dark(#e0a800,#b8860b);padding:10px max(5vw,16px);font:600 15px/1.4 'IBM Plex Sans',system-ui,sans-serif;text-align:center">Prototype. Not yet checked by local experts or a lawyer. Do not rely on it for publication.</div>
+
+<div class="strip"><div class="wrap">
+<span class="stamp">Prototype · Montenegro</span>
+<h1>Paper Trail Abroad: Montenegro</h1>
+<p>Your lead points to Montenegro. Here is which public record to pull, how to read it, and where it can mislead you. Written for U.S. reporters who don't read the language.</p>
+<div class="countries" aria-label="Countries"><a href="index.html" class="on" aria-current="page">Montenegro · prototype</a><a href="italy.html">Italy · prototype</a><a href="mexico.html">Mexico · prototype</a><a href="netherlands.html">Netherlands · draft</a><a href="start.html">Other countries: start here</a><a href="before-you-quote.html">Before you quote</a><a href="records-requests.html">Records requests</a><a href="about.html">About and contact</a></div>
+</div></div>
+
+<nav class="nav" aria-label="Sections"><a href="#finder">Start from your lead</a><a href="#access">What you can get</a><a href="#records">Records</a><a href="#reader">Read a record</a><a href="#paste">Paste a record</a><a href="#glossary">Glossary</a><a href="#traps">Verification traps</a><a href="#example">Worked example</a><a href="before-you-quote.html">Before you quote</a><a href="records-requests.html">Records requests</a><a href="#about">About</a></nav>
+
+<section class="band" id="finder"><div class="wrap">
+<h2>What do you have?</h2>
+<p class="note" style="margin:0 0 16px">Pick the lead you're starting from. The route updates on the right.</p>
+<div class="finder"><div class="leads" id="leads" role="group" aria-label="Your lead"></div><div id="route" aria-live="polite"></div></div>
+</div></section>
+
+<section class="band zone" id="access"><div class="wrap">
+<h2>What you can and can't get here</h2>
+<p style="max-width:65ch;margin:0">Before you start: what is public in Montenegro, what courts release, what privacy rules hide, and whether the records turn up in a Google search. Reporters asked for this up front.</p>
+<div class="access"><div><h3>Public and free</h3><p>The company register (founders, directors, filed accounts), property sheets in eKatastar, public tenders in CEJN, and officials' asset declarations. All online, no login.</p></div><div><h3>What courts keep and release</h3><p>Court rulings are published on sudovi.me, but not every ruling. For a full court file or a ruling that is not online, file a request with the court under the Free Access to Information Law.</p></div><div><h3>Hidden by privacy rules</h3><p>Names of private people in rulings are cut to initials. The register of real owners (beneficial owners) is closed to the public. Personal ID numbers are removed.</p></div><div><h3>Officials' money</h3><p>Public officials file a yearly declaration of income, property and company stakes with the Agency for Prevention of Corruption. It is public online, but it is self-declared.</p></div><div class="g"><h3>Can you Google it?</h3><p>Mostly no. The company register, eKatastar and the court site are search portals: their records do not show up in Google. Search inside each portal, in Montenegrin, by name or number.</p></div></div>
+</div></section>
+
+<section class="band" id="records"><div class="wrap">
+<h2>The five records to know</h2>
+<p class="note" style="margin:0 0 18px">Official sources first. Portals change: if a link breaks, search the institution's name in Montenegrin. One big change: since January 2026 the company register (CRPS) sits inside the tax office's new website, called IRMS. Old links to the CRPS website no longer work.</p>
+<div class="cards" id="cards"></div>
+</div></section>
+
+<section class="band zone" id="reader"><div class="wrap">
+<h2>Read a record: a company extract, line by line</h2>
+<p style="max-width:65ch;margin:0 0 18px">This is what a company page in the Montenegrin register looks like, in the original language. Tap a number to see what each line tells you, what it does not, and how to describe it accurately.</p>
+<div class="reader">
+<div class="doc" role="group" aria-label="Sample company register extract">
+<div class="dh"><b lang="sr">Izvod iz Centralnog registra privrednih subjekata</b><small>Sample extract · invented company, real layout</small></div>
+<div id="docrows"></div>
+</div>
+<ol class="notes" id="notes" aria-live="polite"></ol>
+</div>
+<div class="paste" id="paste">
+<h3>Paste a record</h3>
+<p style="margin:6px 0 0;max-width:62ch">Found an extract of your own? Paste its text below. The tool spots the fields it knows and explains each one, with accurate wording for your story. It runs in your browser: nothing you paste is sent anywhere.</p>
+<label for="pin" class="note" style="display:block;margin-top:10px">Extract text</label>
+<textarea id="pin" spellcheck="false" placeholder="Paste the text of a company extract here"></textarea>
+<div class="bar"><button type="button" id="psample">Try the sample extract</button><span class="note" id="pstat" aria-live="polite"></span></div>
+<div class="pout" id="pout"></div>
+</div>
+</div></section>
+
+<section class="band" id="glossary"><div class="wrap">
+<h2>Glossary, translated in context</h2>
+<p style="max-width:65ch;margin:0">Each term gives the closest U.S. idea and what it does <em>not</em> mean. Search in English or Montenegrin.</p>
+<div class="search"><input type="search" id="q" placeholder="Try “owner”, “d.o.o.” or “final”" aria-label="Search the glossary"></div>
+<div class="scroll"><table class="stack" id="gl"><thead><tr><th>Term</th><th>Closest U.S. idea</th><th>Watch out</th><th>Found in</th></tr></thead><tbody></tbody></table></div>
+<p class="empty" id="none" hidden>No term matches. Try a shorter word.</p>
+<div class="paste" style="max-width:760px"><h3>Before you quote</h3><p style="margin:8px 0 0">Machine translation is fine for reading a Montenegrin record. Before you quote it, or write what it means for a person, get a human translation of the few lines your story needs. One wrong word changes the story: <em>rješenje</em> (a decision, not a “solution”). If you need an official stamped translation, look for a <em>sudski tumač</em> (court interpreter). A newsroom rarely needs the stamp.</p><p style="margin:10px 0 0"><a href="before-you-quote.html">Step by step: when machine translation is enough, and how to find a translator</a></p></div>
+</div></section>
+
+<section class="band zone" id="traps"><div class="wrap">
+<h2>Six ways a Montenegrin record can fool you</h2>
+<div class="traps" id="trapl"></div>
+</div></section>
+
+<section class="band" id="example"><div class="wrap">
+<h2>Worked example: from a U.S. filing to a coastal hotel</h2>
+<p class="note">Sample case: the company and people are invented to show the method.</p>
+<div class="steps" id="steps"></div>
+</div></section>
+
+<footer class="band zone" id="about"><div class="wrap" style="max-width:760px">
+<h2>About this prototype</h2>
+<p>Paper Trail Abroad is a free, open guide for U.S. journalists to find, read and verify company, property, court and procurement records abroad. This page is an early model for one of four launch countries: Montenegro, Italy, Mexico and the Netherlands. More countries are added through an open contribution template.</p>
+<p>It links to existing tools instead of copying them: the <a href="https://id.occrp.org/databases">OCCRP Investigative Dashboard catalogue</a>, <a href="https://aleph.occrp.org">OCCRP Aleph</a>, <a href="https://opencorporates.com">OpenCorporates</a> and <a href="https://gijn.org/resource/researching-corporations-and-their-owners/">GIJN's company research guide</a>. What it adds is the route from your lead, the record explained line by line with accurate wording, a reader for extracts you paste in, the terms in context, and the traps.</p>
+<p>Built by <a href="https://www.bojanamitrovic.com">Bojana Mitrović</a>, researcher and journalist.</p>
+<p class="note">Prototype, December 2026. Each published page will show the date it was last checked and a form to report an error. Portal details must be checked by hand before publication. Accurate wording is a guide to precise reporting, not legal advice.</p>
+<p><a href="about.html">About this guide and contact</a></p></div></footer>
+
+<script>{
+const R={
+crps:{t:"Company register (CRPS)",me:"Centralni registar privrednih subjekata",url:"https://irms.tax.gov.me/public/search-register/business-entities",run:"Tax Administration (Poreska uprava). Since 12 January 2026 the register is part of the tax office's new website, IRMS. The old CRPS website was shut down that day.",tells:"Registration number, founders, directors and authorized representatives, address, status, registration changes. Filed financial statements can be downloaded.",cost:"Search and a basic printout are free online. An official stamped copy (certified extract) costs a small fee.",search:"Company name (naziv), registration number (matični broj), tax ID (PIB), or the full name of a person in the company (ime i prezime lica u društvu). The search page is in Montenegrin only. Click “Pretraga” to search.",warn:"Founders (osnivači) are not necessarily the real owners. The register of real owners (beneficial owners) is separate and closed to the public. The register can also lag behind real life: in 2026 the move to the new website stalled filings for weeks, so a recent change may not show yet. Check the date of the last change.",down:"<b>If the search does not load.</b> The new website had long outages after it opened in January 2026. If it fails for you:<ol><li>Try again later, and at another time of day. Montenegro is 6 hours ahead of New York.</li><li>Take a dated screenshot of the error. It shows you tried.</li><li>Email the Tax Administration (Poreska uprava) and ask for the company record by name or registration number. The portal's help desk is irms.podrska@tax.gov.me (<em>podrška</em> means support). Write short and simple; machine-translate your email into Montenegrin and include the English below it.</li></ol>An error or an empty result does <em>not</em> prove the company does not exist or was closed. Do not write that until the register confirms it."},
+kat:{t:"Property records (eKatastar)",me:"Uprava za katastar i državnu imovinu",url:"https://ekatastar.me",run:"Cadastre and State Property Administration",tells:"The property sheet (list nepokretnosti): parcel, buildings, owners and their shares, mortgages and other burdens.",cost:"Online view free; official extracts are ordered from the cadastre office.",search:"Usually by land district (katastarska opština) plus parcel or sheet number, not by owner name.",warn:"Expect to know where the property is first. Find the parcel through a sale contract, court case, news report or company filing."},
+cejn:{t:"Public contracts (CEJN)",me:"Elektronski sistem javnih nabavki",url:"https://cejn.gov.me",run:"Ministry of Finance",tells:"Tenders, bidders, decisions on the winner, contracts and their value.",cost:"Free to view.",search:"Contracting authority, bidder, subject of the tender.",warn:"The electronic system covers tenders from 2021. Older procurement sits in archived plans and reports elsewhere."},
+sud:{t:"Court decisions",me:"Sudovi Crne Gore",url:"https://sudovi.me",run:"Judicial Council and courts",tells:"Published judgments of basic, higher, commercial, appellate and supreme courts.",cost:"Free.",search:"Court, case number, type of case, date.",warn:"Names of private people are anonymized, often to initials. Match a case by number, date and facts, not by name."},
+ask:{t:"Officials' asset declarations",me:"Agencija za sprječavanje korupcije",url:"https://www.antikorupcija.me",run:"Agency for Prevention of Corruption",tells:"Yearly income and asset reports of public officials: property, cars, savings, company stakes, spouse's assets.",cost:"Free.",search:"Official's name and position.",warn:"These are self-declared. Check each property against eKatastar and each company stake against CRPS."}};
+const L=[
+{id:"co",b:"A company name",s:"From a U.S. filing, contract or invoice",go:["crps","cejn","sud"],st:["Search the name in CRPS. Try both Latin spellings: with and without č, ć, š, ž, đ.","Open the company page. Note the registration number: from now on, search by number, not name.","Write down every founder, director and authorized representative, with their dates.","Download the latest financial statements. Check revenue, employees and debts.","Search the company in CEJN for public contracts and on sudovi.me for disputes or bankruptcy."]},
+{id:"pe",b:"A person's name",s:"A business partner, official or buyer",go:["ask","crps","sud"],st:["If they hold public office, start with their asset declaration at the anti-corruption agency.","Search CRPS by the person's full name (the field “Ime i prezime lica u društvu”) to find companies where they appear as founder or director.","Remember court decisions hide names. Search by case details you already know.","Check name variants: Đ can be written Dj, and Cyrillic records exist."]},
+{id:"pr",b:"A property",s:"A villa, plot or hotel on the coast",go:["kat","crps","sud"],st:["Find the land district and parcel number from a contract, ad or court document.","Open the property sheet in eKatastar. Read who owns which share.","Read the burdens section: mortgages, bans on sale, ongoing disputes.","If the owner is a company, look it up in CRPS to see who stands behind it."]},
+{id:"te",b:"A government contract",s:"A road, a hospital, a municipal tender",go:["cejn","crps","ask"],st:["Find the tender in CEJN by contracting authority or subject.","Read the decision on the selected bidder and the signed contract value.","Look up the winning company in CRPS: age, owners, employees.","Check whether officials linked to the buyer declare stakes in that company."]},
+{id:"cs",b:"A court case",s:"A lawsuit, criminal case or bankruptcy",go:["sud","crps"],st:["Search sudovi.me by court and case number if you have it.","Check whether the decision is final (pravosnažna). A first ruling can still be overturned.","For bankruptcy, compare with the company status in CRPS."]}];
+const D=[
+["Naziv","Jadran Coast Holding d.o.o.","Company name. “d.o.o.” is the local LLC. Names change, so don't rely on the name to search."],
+["Matični broj","03 000 000","Registration number. This is the key: search by it from now on. It never changes, even if the name does."],
+["Datum registracije","14.05.2019.","Registration date, written day.month.year. A firm set up shortly before a contract or purchase is worth a question."],
+["Status","Aktivan","Active. Watch for “u stečaju” (in bankruptcy) or “u likvidaciji” (being closed). Check the date of any status change."],
+["Osnivač","Adriatic Line Investments d.o.o., Podgorica · udio 100%","Founder holding 100%. Here the founder is another company: open its page too. A founder is the registered member, not proof of the beneficial owner."],
+["Izvršni direktor","Petar Petrović","Managing director. Often a hired manager or a local accountant with no stake. Report the role, not ownership."],
+["Ovlašćeno lice","Petar Petrović","Authorized signatory. Can sign contracts for the firm. Not an owner."],
+["Sjedište","Budva, Mediteranska bb","Registered seat. “bb” means no street number. Many firms can share one accountant's address: search the address too."],
+["Posljednja promjena","02.03.2023.","Last change to the record. The page shows today's state only: ask for a historical extract to see who held the firm before this date."]];
+const W=["“Jadran Coast Holding d.o.o., a company registered in Budva”", "Keep it in your notes to match documents. No need to publish it.", "“set up in May 2019”", "“an active company, according to Montenegro’s business register”", "“its registered founder is Adriatic Line Investments”. Not “owned by”.", "“its director, Petar Petrović”. Not “its owner”.", "“authorized to sign for the company”", "“registered at an address in Budva”", "“the register entry was last changed in March 2023”"];
+const LANG="sr",NOISE="Datum izdavanja izvoda: 03.12.2026.";
+const G=[
+["d.o.o.","LLC","The most common company form. Says nothing about size.","CRPS"],
+["a.d.","Corporation (joint-stock)","Often a former state company.","CRPS"],
+["osnivač","Founder / registered member","Not proof of the beneficial owner.","CRPS"],
+["stvarni vlasnik","Beneficial owner","Held in a separate register, not public by default.","Beneficial ownership register"],
+["izvršni direktor","CEO / managing director","Can be a hired manager with no stake.","CRPS"],
+["ovlašćeno lice","Authorized signatory","Can sign for the company; not an owner.","CRPS"],
+["matični broj","Company registration number","The safest key to search by.","CRPS"],
+["PIB","Tax ID number","Also appears on invoices and contracts.","CRPS, contracts"],
+["sjedište","Registered seat / address","Can be an accountant's office shared by many firms.","CRPS"],
+["list nepokretnosti","Property sheet / title record","Shows the record on the day you open it, not history.","eKatastar"],
+["teret","Burden / lien","Includes mortgages, sale bans and disputes.","eKatastar"],
+["hipoteka","Mortgage","Lists the lender, which can be a lead of its own.","eKatastar"],
+["susvojina","Co-ownership in shares","Each owner holds a fraction, like 1/2.","eKatastar"],
+["naručilac","Contracting authority","The public body that buys.","CEJN"],
+["ponuđač","Bidder","Can be a consortium of several firms.","CEJN"],
+["presuda","Judgment","Can be appealed unless final.","Courts"],
+["rješenje","Decision / order","Covers many rulings, not only verdicts.","Courts, agencies"],
+["pravosnažna","Final (no ordinary appeal left)","A ruling that is not final can still be overturned.","Courts"],
+["stečaj","Bankruptcy","Different from liquidation (likvidacija), which is voluntary closing.","CRPS, courts"]];
+const T=[
+["Two alphabets","Montenegrin uses Latin and Cyrillic. The same name can appear as Đukić, Djukic or Ђукић. Search every version."],
+["Founder is not owner","The person listed as founder may front for someone else. Say “registered owner”, not “owner”."],
+["Today's snapshot","Registers show the current record. Ask for historical extracts to see who held a company or plot on a given date."],
+["Hidden names in court","Private people are anonymized in published decisions. Never match a ruling to a person by initials alone."],
+["Not final yet","A first ruling by a lower court is not the end. Check whether the decision is pravosnažna before you write “convicted”."],
+["Translation drift","Machine translation turns “rješenje” into “solution”. Check legal terms in the glossary above."]];
+const S=[
+["Lead","A U.S. LLC's filing names a partner: “Jadran Coast Holding d.o.o., Budva”."],
+["Register","CRPS shows the company was set up in 2019. Its founder is another firm, and its director is a local accountant."],
+["Follow the founder","The founding firm's own CRPS page lists a founder with a name that also appears in a municipal official's asset declaration, as a relative."],
+["Property","A sale contract quoted in a court decision gives the parcel number. eKatastar shows the company owns the plot, with a bank mortgage."],
+["Verify","Before publishing: get official stamped copies (certified extracts), ask the company and the official for comment, and confirm the relationship from a second source."]];
+const $=s=>document.querySelector(s),esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let cur="co";try{cur=localStorage.getItem("pta-lead")||cur}catch(e){}
+function drawLeads(){$("#leads").innerHTML=L.map(l=>`<button type="button" data-id="${l.id}" aria-pressed="${l.id===cur}"><b>${l.b}</b><span>${l.s}</span></button>`).join("");
+const l=L.find(x=>x.id===cur)||L[0];
+$("#route").innerHTML=`<div class="route" key="${l.id}"><h3>Route: ${l.b.toLowerCase()}</h3><div class="where">${l.go.map((g,i)=>`<a class="chip${i?"":" r"}" href="#rec-${g}">${i?"Then: ":"Start: "}${R[g].t}</a>`).join("")}</div><ol>${l.st.map(s=>`<li>${s}</li>`).join("")}</ol></div>`}
+$("#leads").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=b.dataset.id;try{localStorage.setItem("pta-lead",cur)}catch(e){}drawLeads()});
+drawLeads();
+$("#cards").innerHTML=Object.entries(R).map(([k,r])=>`<article class="card" id="rec-${k}"><header><h3>${r.t}</h3><small lang="${LANG}">${r.me}</small></header><div class="b"><dl><dt>Run by</dt><dd>${r.run}</dd><dt>Tells you</dt><dd>${r.tells}</dd><dt>Search by</dt><dd>${r.search}</dd><dt>Cost</dt><dd>${r.cost}</dd><dt>Go to</dt><dd><a href="${r.url}">${r.url.replace(/^https:\/\/(www\.)?/,"").replace(/\/.*/,"")}</a></dd></dl><div class="warn">${r.warn}</div>${r.down?`<div class="down">${r.down}</div>`:""}</div></article>`).join("");
+let on=4;
+function drawDoc(){$("#docrows").innerHTML=D.map((d,i)=>`<div class="row"><button type="button" class="mk" data-i="${i}" aria-pressed="${i===on}" aria-label="Explain line ${i+1}: ${esc(d[0])}">${i+1}</button><span class="k" lang="${LANG}">${esc(d[0])}</span><span class="v" lang="${LANG}">${esc(d[1])}</span></div>`).join("");
+$("#notes").innerHTML=D.map((d,i)=>`<li class="${i===on?"on":""}"${i===on?' aria-current="true"':""}><span class="n">${i+1}</span><div><p><b lang="${LANG}">${esc(d[0])}</b>: ${esc(d[2])}</p><p class="safe"><b>Accurate wording:</b> ${esc(W[i])}</p></div></li>`).join("")}
+$("#docrows").addEventListener("click",e=>{const b=e.target.closest(".mk");if(!b)return;on=+b.dataset.i;drawDoc();const li=$("#notes").children[on];if(li&&matchMedia("(max-width:860px)").matches)li.scrollIntoView({block:"nearest",behavior:"smooth"})});
+drawDoc();
+
+const CYR={"а":"a","б":"b","в":"v","г":"g","д":"d","ђ":"dj","е":"e","ж":"z","з":"z","и":"i","ј":"j","к":"k","л":"l","љ":"lj","м":"m","н":"n","њ":"nj","о":"o","п":"p","р":"r","с":"s","т":"t","ћ":"c","у":"u","ф":"f","х":"h","ц":"c","ч":"c","џ":"dz","ш":"s"};
+const norm=s=>s.toLowerCase().replace(/[Ѐ-ӿ]/g,c=>CYR[c]??c).replace(/đ/g,"dj").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[’`]/g,"'").replace(/\s+/g," ").trimStart();
+const FOOT=/^(strana|stranica|page|pagina|pag\.|blad)\s*\d/i;
+const SUB=["naam","naziv","poslovno ime","denominazione","ragione sociale","company name","adres","bezoekadres","postadres","geboortedatum","geboorteplaats","datum in functie","functie","titel","bevoegdheid","ingeschreven onder kvk-nummer","ingeschreven onder","name","full name","address","residential address","nationality","date of birth","id card","id card number","passport","passport number","date of appointment","appointed on","number of shares","shares","ime i prezime","ime","prezime","adresa","jmbg","datum rodjenja","datum imenovanja","udio","drzavljanstvo","nome","cognome","codice fiscale","nato a","nata a","residenza","domicilio","quota","carica","data nomina","durata in carica"];
+const PRIM=["naam","name","full name","ime i prezime","ime","nome","denominazione","naziv"];
+function parseText(t,P){
+ const lines=t.split(/\r?\n/).map(x=>x.replace(/ /g," ").trim()).filter(Boolean);
+ const keys=[];P.forEach((p,i)=>p.k.forEach(k=>keys.push({i,k:norm(k)})));keys.sort((a,b)=>b.k.length-a.k.length);
+ const sub=SUB.map(norm).sort((a,b)=>b.length-a.length),prim=PRIM.map(norm);
+ const starts=(n,k)=>n.startsWith(k)&&(n.length===k.length||/^[\s:.\-–—|(\/]/.test(n.slice(k.length)));
+ const match=line=>{const n=norm(line);for(const x of keys)if(starts(n,x.k))return x;return null};
+ const subOf=line=>{const n=norm(line);for(const k of sub)if(starts(n,k))return k;return null};
+ const cut=(line,kl)=>{for(let p=1;p<=line.length;p++)if(norm(line.slice(0,p)).length>=kl)return p;return line.length};
+ const val=(line,kl)=>line.slice(cut(line,kl)).replace(/^[\s:.\-–—|\/]+/,"");
+ const out=[];
+ for(let j=0;j<lines.length;j++){const x=match(lines[j]);if(!x)continue;
+  let v=val(lines[j],x.k.length);
+  if(!v){// a section header: read what sits under it
+   const names=[],other=[];
+   while(j+1<lines.length&&!FOOT.test(lines[j+1])){const nx=lines[j+1],sk=subOf(nx);
+    if(sk){const sv=val(nx,sk.length);if(sv)(prim.includes(sk)?names:other).push(sv);j++;continue}
+    if(match(nx))break;
+    if(names.length||other.length)break;
+    names.push(nx);j++;if(names.length>=3)break}
+   v=(names.length?names:other.slice(0,1)).join("; ")}
+  out.push({i:x.i,v})}
+ const clean=out.filter((o,k)=>o.v||!(out[k+1]&&out[k+1].i===o.i));
+ return{out:clean,total:lines.length}}
+const AL=[["Puni naziv", "Naziv privrednog subjekta", "Naziv društva", "Poslovno ime"], ["Registarski broj", "Matični/registarski broj"], ["Datum upisa", "Datum osnivanja"], ["Status subjekta", "Status društva"], ["Osnivači", "Članovi društva", "Članovi", "Vlasnici"], ["Direktor", "Izvršni direktori"], ["Ovlašćeni zastupnik", "Ovlašćena lica", "Lice ovlašćeno za zastupanje", "Zastupnik", "Ovlašteno lice"], ["Adresa sjedišta", "Adresa"], ["Datum promjene", "Posljednja izmjena", "Datum posljednje promjene"]],EXTRA=[{"k": ["PIB", "Poreski identifikacioni broj"], "name": "PIB", "ex": "Tax ID number. It is also on invoices and contracts: use it to match documents.", "w": "Keep it in your notes. No need to publish it."}, {"k": ["Djelatnost", "Šifra djelatnosti", "Pretežna djelatnost"], "name": "Djelatnost", "ex": "The business activity the company registered. Firms often register one activity and do another.", "w": "“registered to do [activity]”, not “a [activity] company”."}, {"k": ["Kapital", "Osnovni kapital", "Upisani kapital"], "name": "Kapital", "ex": "Share capital. A d.o.o. can be set up with €1, so a small number says nothing about size.", "w": "“with share capital of €…”"}, {"k": ["Odbor direktora", "Članovi odbora direktora"], "name": "Odbor direktora", "ex": "Board of directors. Members can be hired managers with no stake.", "w": "“a member of the board”, not “an owner”."}, {"k": ["Skraćeni naziv", "Skraćeno poslovno ime"], "name": "Skraćeni naziv", "ex": "The company's short name. Search both the full and the short name.", "w": "Use the full name the first time you mention it."}, {"k": ["Oblik organizovanja", "Pravna forma", "Oblik"], "name": "Oblik organizovanja", "ex": "Legal form, such as d.o.o. (like an LLC) or a.d. (a corporation).", "w": "“a limited liability company”"}],SAMPLE="CENTRALNI REGISTAR PRIVREDNIH SUBJEKATA\nIZVOD IZ REGISTRA\nНАЗИВ: ЈАДРАН КОСТ ХОЛДИНГ Д.О.О.\nMatični broj\n03000000\nPIB: 03000000\nOblik organizovanja: Društvo sa ograničenom odgovornošću\nDatum registracije: 14.05.2019.\nStatus: Aktivan\nOSNIVAČI\nAdriatic Line Investments d.o.o., Podgorica, 100%\nIzvršni direktor: Petar Petrović\nLice ovlašćeno za zastupanje - Petar Petrović\nAdresa sjedišta: Budva, Mediteranska bb\nPretežna djelatnost: 6820 Iznajmljivanje nekretnina\nStrana 1 od 1";
+const P=D.map((d,i)=>({k:[d[0],...(AL[i]||[])],name:d[0],ex:d[2],w:W[i]})).concat(EXTRA);
+function parse(){const r=parseText($("#pin").value,P);
+$("#pout").innerHTML=r.out.map(o=>{const p=P[o.i];return `<div class="hit"><b lang="${LANG}">${esc(p.name)}</b><div class="src" lang="${LANG}">${esc(o.v||"(no value found)")}</div><p>${esc(p.ex)}</p><p class="safe"><b>Accurate wording:</b> ${esc(p.w)}</p></div>`}).join("");
+$("#pstat").textContent=!r.total?"":r.out.length?`Found ${r.out.length} known fields in ${r.total} lines. Page headers, footers and unknown lines are left out.`:"No known fields found. Paste the text of a company extract from this country. If you copied it from a PDF, paste it into a plain text editor first, then copy it again."}
+$("#pin").addEventListener("input",parse);
+$("#psample").addEventListener("click",()=>{$("#pin").value=SAMPLE;parse();$("#pin").focus()});
+function drawG(){const q=$("#q").value.trim().toLowerCase();const rows=G.filter(g=>!q||g.join(" ").toLowerCase().includes(q));
+$("#gl tbody").innerHTML=rows.map(g=>`<tr><td lang="${LANG}">${esc(g[0])}</td><td>${esc(g[1])}</td><td>${esc(g[2])}</td><td>${esc(g[3])}</td></tr>`).join("");$("#none").hidden=rows.length>0}
+$("#q").addEventListener("input",drawG);drawG();
+$("#trapl").innerHTML=T.map(t=>`<div class="trap"><h3>${t[0]}</h3><p>${t[1]}</p></div>`).join("");
+$("#steps").innerHTML=S.map((s,i)=>`<div class="s"><div class="n">${i+1}</div><div><h3>${s[0]}</h3><p style="margin:4px 0 0">${s[1]}</p></div></div>`).join("");
+}</script></body></html>

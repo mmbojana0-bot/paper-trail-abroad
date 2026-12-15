@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paper Trail Abroad: the Netherlands</title>
+<meta name="description" content="A free guide for U.S. journalists to find, read and verify public records abroad. Draft: the Netherlands.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1420);--ink:light-dark(#16233b,#e6ebf5);--soft:light-dark(#5a6680,#9aa6bf);--line:light-dark(#d9dfeb,#26324a);--zone:light-dark(#f1f4fa,#151d2d);--blue:light-dark(#1f3a8a,#8fb0ff);--red:light-dark(#c8342a,#ff7a6e);--strip:light-dark(#16233b,#0a0f18);--paper:light-dark(#fbfaf6,#121a28)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.2vw,34px);margin-bottom:10px}h3{font-size:20px}
+a{color:var(--blue)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.strip{background:var(--strip);color:#fff;padding:28px max(5vw,16px) 30px}
+.strip p{color:#c9d3e8;max-width:62ch;margin:10px 0 0}
+.strip .countries{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.strip .countries span,.strip .countries a{text-decoration:none;font-size:14px;padding:4px 10px;border-radius:99px;border:1px solid #3a4a6b;color:#c9d3e8}
+.strip .countries a{color:#fff;border-color:#8fa3c8}.strip .countries a:hover{border-color:#fff}.strip .countries .on{border-color:#ff7a6e;color:#fff}
+.stamp{display:inline-block;border:2px solid #ff7a6e;color:#ff7a6e;padding:2px 10px;border-radius:4px;font:600 13px "IBM Plex Sans Condensed",sans-serif;transform:rotate(-3deg);margin-bottom:12px}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+.nav a{flex:none;text-decoration:none;color:var(--ink);padding:10px 14px;border-radius:6px;font-weight:500}.nav a:hover{background:var(--zone)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+html{scroll-padding-top:72px}
+.finder{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:start}
+@media(max-width:800px){.finder{grid-template-columns:minmax(0,1fr)}}
+.leads{display:grid;gap:8px}
+.leads button{all:unset;cursor:pointer;display:block;padding:14px 16px;border:1px solid var(--line);border-radius:8px;min-height:44px;background:var(--bg)}
+.leads button b{display:block;font-size:17px}.leads button span{color:var(--soft);font-size:14px}
+.leads button[aria-pressed=true]{border-color:var(--blue);background:var(--zone);box-shadow:inset 4px 0 0 var(--blue)}
+.leads button:focus-visible,input:focus-visible,.mk:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.route{border:1px solid var(--line);border-radius:10px;background:var(--zone);padding:22px;position:relative}
+.route ol{margin:12px 0 0;padding-left:22px}.route li{margin:8px 0}
+.route .where{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{display:inline-block;padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:var(--bg);font-size:14px;white-space:nowrap}
+.chip.r{border-color:var(--red);color:var(--red)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.card header{background:var(--zone);padding:16px 18px;border-bottom:1px solid var(--line)}
+.card header small{color:var(--soft);display:block;margin-top:4px}
+.card .b{padding:16px 18px;flex:1}.card dl{margin:0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:6px 10px;font-size:15px}
+.card dt{color:var(--soft)}.card dd{margin:0}
+.card .warn{margin-top:12px;padding:10px 12px;border-left:3px solid var(--red);background:var(--zone);font-size:15px}
+.zone{background:var(--zone)}
+.reader{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:24px;align-items:start}
+@media(max-width:860px){.reader{grid-template-columns:minmax(0,1fr)}}
+.doc{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:22px 22px 18px;box-shadow:0 1px 0 var(--line)}
+.doc .dh{text-align:center;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:6px}
+.doc .dh b{display:block;font-size:15px;letter-spacing:.04em;text-transform:uppercase}.doc .dh small{color:var(--soft)}
+.doc .row{display:grid;grid-template-columns:2.2em minmax(0,11em) minmax(0,1fr);gap:8px;align-items:baseline;padding:8px 0;border-bottom:1px dashed var(--line)}
+.doc .row .k{color:var(--soft);font-size:14px}.doc .row .v{font-weight:500}
+.mk{all:unset;cursor:pointer;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--red);color:var(--red);font:600 13px "IBM Plex Sans Condensed",sans-serif}
+.mk[aria-pressed=true]{background:var(--red);color:var(--bg)}
+.notes{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.notes li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);transition:border-color .15s}
+.notes li .n{font:600 16px "IBM Plex Sans Condensed",sans-serif;color:var(--red)}
+.notes li.on{border-color:var(--red);box-shadow:inset 4px 0 0 var(--red)}
+.notes li p{margin:0;font-size:15px}
+.safe{margin:6px 0 0;font-size:14px;color:var(--blue)}.safe b{font-weight:600}
+.paste{margin-top:28px;border:1px solid var(--line);border-radius:10px;padding:20px;background:var(--bg)}
+.paste textarea{display:block;width:100%;min-height:150px;margin:10px 0;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--zone);color:var(--ink)}
+.paste textarea:focus-visible,.paste button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.paste .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.paste button{font:500 15px "IBM Plex Sans",sans-serif;padding:10px 16px;min-height:44px;border-radius:8px;border:1px solid var(--blue);background:var(--bg);color:var(--blue);cursor:pointer}
+.pout{display:grid;gap:8px;margin-top:14px}.pout .hit{padding:10px 12px;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:8px;background:var(--bg)}
+.pout .hit p{margin:4px 0 0;font-size:15px}.pout .hit .src{font:14px ui-monospace,Menlo,Consolas,monospace;color:var(--soft);overflow-wrap:anywhere}
+.access{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:16px}
+.access div{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg)}
+.access h3{font-size:17px;margin-bottom:6px}.access p{margin:0;font-size:15px}
+.access div.g{border-left:3px solid var(--red)}
+.search{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 16px}
+input[type=search]{font:16px "IBM Plex Sans",sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:min(100%,420px);min-height:44px}
+table{border-collapse:collapse;width:100%;background:var(--bg)}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--soft);font-weight:500}td:first-child{font-weight:600;white-space:nowrap}
+.empty{color:var(--soft);padding:14px 0}
+.traps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.trap{border-top:3px solid var(--red);padding:14px 2px 4px}.trap p{margin:6px 0 0;color:var(--soft)}
+.steps{max-width:760px}.steps .s{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.steps .n{font:600 28px "IBM Plex Sans Condensed",sans-serif;color:var(--blue)}
+.note{font-size:14px;color:var(--soft)}
+footer{border-top:1px solid var(--line)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft);font-weight:400}.stack td:empty{display:none}.doc .row{grid-template-columns:2.2em minmax(0,1fr)}.doc .row .v{grid-column:2}}
+@media(prefers-reduced-motion:no-preference){.route{animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body><div role="note" style="background:light-dark(#fff4d6,#3a2e0c);color:light-dark(#5a3d00,#ffe3a1);border-bottom:2px solid light-dark(#e0a800,#b8860b);padding:10px max(5vw,16px);font:600 15px/1.4 'IBM Plex Sans',system-ui,sans-serif;text-align:center">Prototype. Not yet checked by local experts or a lawyer. Do not rely on it for publication.</div>
+
+<div class="strip"><div class="wrap">
+<span class="stamp">Draft · Netherlands · to be co-written with a Dutch journalist</span>
+<h1>Paper Trail Abroad: the Netherlands</h1>
+<p>Your lead points to the Netherlands. Often the Dutch company is not the real owner: it is a layer, a holding firm that owns another firm. Here is how to peel each layer, what the records show, and where they stop.</p>
+<div class="countries" aria-label="Countries"><a href="index.html">Montenegro · prototype</a><a href="italy.html">Italy · prototype</a><a href="mexico.html">Mexico · prototype</a><a href="netherlands.html" class="on" aria-current="page">Netherlands · draft</a><a href="start.html">Other countries: start here</a><a href="before-you-quote.html">Before you quote</a><a href="records-requests.html">Records requests</a><a href="about.html">About and contact</a></div>
+</div></div>
+
+<nav class="nav" aria-label="Sections"><a href="#finder">Start from your lead</a><a href="#access">What you can get</a><a href="#records">Records</a><a href="#reader">Read a record</a><a href="#paste">Paste a record</a><a href="#glossary">Glossary</a><a href="#traps">Verification traps</a><a href="#example">Worked example</a><a href="before-you-quote.html">Before you quote</a><a href="records-requests.html">Records requests</a><a href="#about">About</a></nav>
+
+<section class="band" id="finder"><div class="wrap">
+<h2>What do you have?</h2>
+<p class="note" style="margin:0 0 16px">Pick the lead you're starting from. The route updates on the right.</p>
+<div class="finder"><div class="leads" id="leads" role="group" aria-label="Your lead"></div><div id="route" aria-live="polite"></div></div>
+</div></section>
+
+<section class="band zone" id="access"><div class="wrap">
+<h2>What you can and can't get here</h2>
+<p style="max-width:65ch;margin:0">Before you start: what is public in the Netherlands, what courts release, what privacy rules hide, and whether the records turn up in a Google search. Reporters asked for this up front.</p>
+<div class="access"><div><h3>Public and free</h3><p>A basic company view in the KVK register (name, board, address), public tenders on TenderNed, and a selection of court rulings.</p></div><div><h3>Public but paid</h3><p>Official company extracts and annual accounts cost a few euros. Property ownership from the Kadaster costs €3.70 per document, searchable by address.</p></div><div><h3>What courts keep and release</h3><p>Only a small share of rulings is published, with names of private people removed. Each has an ECLI code. Other rulings and court files are usually not available to the public.</p></div><div><h3>Hidden by privacy rules</h3><p>If a B.V. has two or more shareholders, none are in the register. The shareholders' list is private. The register of real owners (UBO register) is closed to the public.</p></div><div><h3>Officials' money</h3><p>There are no public asset declarations. MPs list side jobs, gifts and trips on the House of Representatives website.</p></div><div class="g"><h3>Can you Google it?</h3><p>Partly. Published rulings show up by ECLI code. KVK and Kadaster records do not: they are paid lookups. Commercial sites copy basic KVK data into Google, so check it against an official extract.</p></div></div>
+</div></section>
+
+<section class="band" id="records"><div class="wrap">
+<h2>The five records to know</h2>
+<p class="note" style="margin:0 0 18px">Official sources first. Portals change: if a link breaks, search the institution's name in Dutch.</p>
+<div class="cards" id="cards"></div>
+</div></section>
+
+<section class="band zone" id="reader"><div class="wrap">
+<h2>Read a record: a company extract, line by line</h2>
+<p style="max-width:65ch;margin:0 0 18px">This is what a company page in the Dutch business register looks like, in Dutch. Tap a number to see what each line tells you, what it does not, and how to describe it accurately.</p>
+<div class="reader">
+<div class="doc" role="group" aria-label="Sample company register extract">
+<div class="dh"><b lang="nl">Uittreksel Handelsregister · KVK</b><small>Sample extract · invented company, real layout</small></div>
+<div id="docrows"></div>
+</div>
+<ol class="notes" id="notes" aria-live="polite"></ol>
+</div>
+<div class="paste" id="paste">
+<h3>Paste a record</h3>
+<p style="margin:6px 0 0;max-width:62ch">Found an extract of your own? Paste its text below. The tool spots the fields it knows and explains each one, with accurate wording for your story. It runs in your browser: nothing you paste is sent anywhere.</p>
+<label for="pin" class="note" style="display:block;margin-top:10px">Extract text</label>
+<textarea id="pin" spellcheck="false" placeholder="Paste the text of a company extract here"></textarea>
+<div class="bar"><button type="button" id="psample">Try the sample extract</button><span class="note" id="pstat" aria-live="polite"></span></div>
+<div class="pout" id="pout"></div>
+</div>
+</div></section>
+
+<section class="band" id="glossary"><div class="wrap">
+<h2>Glossary, translated in context</h2>
+<p style="max-width:65ch;margin:0">Each term gives the closest U.S. idea and what it does <em>not</em> mean. Search in English or Dutch.</p>
+<div class="search"><input type="search" id="q" placeholder="Try “holding”, “B.V.” or “final”" aria-label="Search the glossary"></div>
+<div class="scroll"><table class="stack" id="gl"><thead><tr><th>Term</th><th>Closest U.S. idea</th><th>Watch out</th><th>Found in</th></tr></thead><tbody></tbody></table></div>
+<p class="empty" id="none" hidden>No term matches. Try a shorter word.</p>
+<div class="paste" style="max-width:760px"><h3>Before you quote</h3><p style="margin:8px 0 0">Machine translation is fine for reading a Dutch record. Before you quote it, or write what it means for a person, get a human translation of the few lines your story needs. One wrong word changes the story: <em>bestuurder</em> (a director, not a “driver”). If you need an official stamped translation, look for a <em>beëdigd vertaler</em> (sworn translator). A newsroom rarely needs the stamp.</p><p style="margin:10px 0 0"><a href="before-you-quote.html">Step by step: when machine translation is enough, and how to find a translator</a></p></div>
+</div></section>
+
+<section class="band zone" id="traps"><div class="wrap">
+<h2>Six ways a Dutch record can fool you</h2>
+<div class="traps" id="trapl"></div>
+</div></section>
+
+<section class="band" id="example"><div class="wrap">
+<h2>Worked example: from a Texas ranch through two Dutch holdings</h2>
+<p class="note">Sample case: the company and people are invented to show the method.</p>
+<div class="steps" id="steps"></div>
+</div></section>
+
+<footer class="band zone" id="about"><div class="wrap" style="max-width:760px">
+<h2>About this prototype</h2>
+<p>Paper Trail Abroad is a free, open guide for U.S. journalists to find, read and verify company, property, court and procurement records abroad. This page is an early model for one of four launch countries: Montenegro, Italy, Mexico and the Netherlands. More countries are added through an open contribution template.</p>
+<p>It links to existing tools instead of copying them: the <a href="https://id.occrp.org/databases">OCCRP Investigative Dashboard catalogue</a>, <a href="https://aleph.occrp.org">OCCRP Aleph</a>, <a href="https://opencorporates.com">OpenCorporates</a> and <a href="https://gijn.org/resource/researching-corporations-and-their-owners/">GIJN's company research guide</a>. What it adds is the route from your lead, the record explained line by line with accurate wording, a reader for extracts you paste in, the terms in context, and the traps.</p>
+<p>Built by <a href="https://www.bojanamitrovic.com">Bojana Mitrović</a>, researcher and journalist.</p>
+<p class="note">Prototype, December 2026. Each published page will show the date it was last checked and a form to report an error. Portal details must be checked by hand before publication. Accurate wording is a guide to precise reporting, not legal advice.</p>
+<p><a href="about.html">About this guide and contact</a></p></div></footer>
+
+<script>{
+const R={
+kvk:{t:"Company register (KVK Business Register)",me:"Handelsregister · Kamer van Koophandel",url:"https://www.kvk.nl/en/",run:"Netherlands Chamber of Commerce (KVK)",tells:"Name, 8-digit KVK number, legal form, address, activities, board members and who can sign. A sole shareholder appears only if one owner holds all the shares.",cost:"A basic online view is free. An official extract costs a few euros and can be ordered in English.",search:"Company name or KVK number.",warn:"If a B.V. has two or more shareholders, none of them are in the register. The shareholders' list is private, and the register of real owners (UBO register) is closed to the public."},
+jr:{t:"Annual accounts",me:"Jaarrekening · deponering bij KVK",url:"https://www.kvk.nl/en/",run:"Filed with the KVK",tells:"Yearly accounts. The notes often name the parent company and the group the firm belongs to: the best clue to the next layer.",cost:"A few euros per filing.",search:"KVK number, then the list of filed documents.",warn:"Small firms file short accounts with little detail. A subsidiary may file no accounts at all if its parent signs a guarantee (a 403 statement)."},
+kad:{t:"Property records (Kadaster)",me:"Kadaster · eigendomsinformatie",url:"https://www.kadaster.nl",run:"Land Registry and Mapping Agency (Kadaster)",tells:"Who owns a property, mortgages on it and the parcel number. You can search by street address.",cost:"€3.70 per online document, paid by credit card or iDEAL (a Dutch bank payment). No login is needed for the standard copy.",search:"Street address, postcode or parcel number.",warn:"One of the easiest property records in Europe. But the owner is often a B.V.: then go back to the business register and keep peeling."},
+ten:{t:"Public contracts (TenderNed)",me:"TenderNed · aanbestedingen",url:"https://www.tenderned.nl",run:"Ministry of Economic Affairs",tells:"Calls for tenders and award notices from Dutch public bodies.",cost:"Free.",search:"Buyer, subject or winner's name.",warn:"Small contracts below the tender limits are often not published. Ask the buyer directly or file a request under the Open Government Act (Woo)."},
+rs:{t:"Court rulings",me:"Rechtspraak · uitspraken",url:"https://uitspraken.rechtspraak.nl",run:"The Dutch judiciary",tells:"A selection of rulings from all courts, each with an ECLI case code.",cost:"Free.",search:"Words in the text, court, date or ECLI code.",warn:"Only a small share of rulings is published, and names of private people are removed. No result does not mean no case."}};
+const L=[
+{id:"co",b:"A company name",s:"From a U.S. filing, deed or contract",go:["kvk","jr","rs"],st:["Search the name in the KVK register. Note the 8-digit KVK number: from now on, search by it.","Read the board members and the sole shareholder, if there is one.","If the sole shareholder is another B.V., open that company too. Repeat until you reach a person or a foreign company.","Order the latest annual accounts. The notes often name the parent and the group.","Search court rulings for the company name. No result does not mean no case."]},
+{id:"pe",b:"A person's name",s:"A business partner, official or buyer",go:["kvk","kad","rs"],st:["The KVK register lists board roles, but you usually need the company name first.","For an MP, check the House of Representatives website for side jobs and gifts. The Netherlands has no public asset declarations.","Court rulings remove private names: search by case details instead.","Dutch names use particles like van, de or van der. Search with and without them."]},
+{id:"pr",b:"A property",s:"A farm, warehouse or apartment",go:["kad","kvk","jr"],st:["Order the ownership record from the Kadaster by address.","Read the owner and any mortgage.","If the owner is a B.V., look it up in the business register.","Follow the layers: sole shareholder, then annual accounts, then the parent."]},
+{id:"te",b:"A government contract",s:"A city, province or ministry tender",go:["ten","kvk","jr"],st:["Find the tender or award notice on TenderNed.","Note the winner's name and KVK number.","Look up the winner in the business register.","Check its annual accounts for the parent company."]},
+{id:"cs",b:"A court case",s:"A lawsuit, criminal case or bankruptcy",go:["rs","kvk"],st:["Search the published rulings by words, court and date.","Note the ECLI code: it is how you cite the ruling.","Check whether the ruling is final (onherroepelijk) or under appeal (hoger beroep).","For a bankruptcy, compare with the company's status in the business register."]}];
+const D=[
+["Naam","Polder Agri Holding B.V.","Company name. “B.V.” is the closest thing to an LLC. “Holding” in the name often means the firm only owns other firms."],
+["KVK-nummer","00000000","Chamber of Commerce number, 8 digits. It is the key: search by it from now on."],
+["Rechtsvorm","Besloten Vennootschap","Legal form: a private limited company (B.V.)."],
+["Datum oprichting","09-02-2016","Date of incorporation, day-month-year."],
+["Bezoekadres","Example Plaza 1, Rotterdam","Address. Many holding firms share one trust office address with hundreds of others."],
+["Enig aandeelhouder","Tulp Invest B.V.","Sole shareholder. Here it is another B.V.: one more layer. Open its extract next."],
+["Bestuurder","Example Trust Services B.V.","Board member. Here a trust office is the director: it manages firms for clients it does not name."],
+["Gevolmachtigde","J. de Vries","Authorized signatory. Can sign for the company. Not an owner."],
+["Activiteiten","SBI 64.21 Financiële holdings","Registered activity. “Financial holding” means the firm holds shares in other companies."]];
+const W=["“Polder Agri Holding B.V., a Dutch holding company”","Keep it in your notes to match documents. No need to publish it.","“a Dutch private limited company”","“set up in February 2016”","“registered at the offices of a trust company in Rotterdam”","“wholly owned by another Dutch company, Tulp Invest B.V.”. Not the real owner yet.","“managed by a trust company”. Never name a client you cannot prove.","“authorized to sign for the company”","“registered as a holding company”"];
+const LANG="nl",NOISE="";
+const G=[
+["B.V.","LLC / private company","The most common company form. Says nothing about size.","Business register"],
+["N.V.","Corporation","Often larger or listed companies.","Business register"],
+["holding","Holding company","Owns other firms and usually does nothing else.","Business register"],
+["KVK-nummer","Company number","8 digits. The safest key to search by.","Business register"],
+["enig aandeelhouder","Sole shareholder","Only shown when one owner holds all shares.","Business register"],
+["aandeelhoudersregister","Shareholders' list","Kept by the company. Not public.","Company"],
+["bestuurder","Board member / director","Can be a trust company, not a person.","Business register"],
+["gevolmachtigde","Authorized signatory","Can sign; not an owner.","Business register"],
+["trustkantoor","Trust office","Manages companies for clients it does not name.","Business register"],
+["stichting","Foundation","Has no owners at all. Often used to hold shares.","Business register"],
+["STAK (stichting administratiekantoor)","Trust foundation for shares","Holds the shares and gives out receipts instead, hiding who benefits.","Business register"],
+["certificaten","Depositary receipts","Give the money from shares without the vote. The holders are not listed.","Company"],
+["UBO","Beneficial owner","Separate register, closed to the public.","UBO register"],
+["jaarrekening","Annual accounts","The notes often name the parent company.","Business register"],
+["403-verklaring","Parent guarantee (403 statement)","The parent takes liability, so the subsidiary files no accounts of its own.","Business register"],
+["eigendomsinformatie","Ownership record","Ordered from the Kadaster by address.","Kadaster"],
+["hypotheek","Mortgage","Names the lender, which can be a lead of its own.","Kadaster"],
+["erfpacht","Ground lease","The land belongs to someone else, often a city.","Kadaster"],
+["aanbesteding","Public tender","Small contracts may skip it.","TenderNed"],
+["gegund","Awarded","The contract went to this bidder.","TenderNed"],
+["uitspraak","Ruling","A court decision. Only some are published.","Courts"],
+["ECLI","Case code","How you cite a ruling.","Courts"],
+["hoger beroep","Appeal","The case is not over yet.","Courts"],
+["onherroepelijk","Final","No appeal left.","Courts"],
+["faillissement","Bankruptcy","A court-appointed trustee (curator) takes over.","Courts, business register"]];
+const T=[
+["The holding layer","A Dutch B.V. is often just a box that owns another box. The register shows one layer at a time: keep opening extracts until you reach a person or another country."],
+["Invisible shareholders","With two or more shareholders, the register names none of them. Write “the register does not show its owners”, not “it has no owners”."],
+["Trust offices","A trust office can be the director and the address for hundreds of firms. Its name is not a lead to the real owner."],
+["Foundations with no owner","A stichting or STAK has no shareholders by design. Ask who sits on its board and who receives the money."],
+["Missing accounts","A 403 statement lets a subsidiary skip its own accounts. Look for the parent's accounts instead."],
+["Translation drift","Machine translation turns “bestuurder” into “driver” and “gevolmachtigde” into “proxy holder”. Check legal terms in the glossary."]];
+const S=[
+["Lead","A Texas county appraisal record shows a ranch owned by “Gulf Prairie Land LLC”. The company's Texas franchise tax Public Information Report, which must name any parent that owns 10% or more, lists “Polder Agri Holding B.V., Rotterdam”."],
+["Register","The KVK extract shows a holding set up in 2016. Its director is a trust office, and its sole shareholder is another B.V., Tulp Invest."],
+["Next layer","Tulp Invest's extract shows no shareholders at all: it has more than one, so the register names none."],
+["Follow the accounts","Polder Agri's annual accounts list its group in the notes: the ultimate parent is registered in Cyprus. That is the next register to check."],
+["Verify","Write what the records prove: the ranch is owned through two Dutch holding companies and a Cypriot parent. Ask the trust office for comment."]];
+const $=s=>document.querySelector(s),esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let cur="co";try{cur=localStorage.getItem("pta-lead")||cur}catch(e){}
+function drawLeads(){$("#leads").innerHTML=L.map(l=>`<button type="button" data-id="${l.id}" aria-pressed="${l.id===cur}"><b>${l.b}</b><span>${l.s}</span></button>`).join("");
+const l=L.find(x=>x.id===cur)||L[0];
+$("#route").innerHTML=`<div class="route" key="${l.id}"><h3>Route: ${l.b.toLowerCase()}</h3><div class="where">${l.go.map((g,i)=>`<a class="chip${i?"":" r"}" href="#rec-${g}">${i?"Then: ":"Start: "}${R[g].t}</a>`).join("")}</div><ol>${l.st.map(s=>`<li>${s}</li>`).join("")}</ol></div>`}
+$("#leads").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=b.dataset.id;try{localStorage.setItem("pta-lead",cur)}catch(e){}drawLeads()});
+drawLeads();
+$("#cards").innerHTML=Object.entries(R).map(([k,r])=>`<article class="card" id="rec-${k}"><header><h3>${r.t}</h3><small lang="${LANG}">${r.me}</small></header><div class="b"><dl><dt>Run by</dt><dd>${r.run}</dd><dt>Tells you</dt><dd>${r.tells}</dd><dt>Search by</dt><dd>${r.search}</dd><dt>Cost</dt><dd>${r.cost}</dd><dt>Go to</dt><dd>${r.url?`<a href="${r.url}">${r.url.replace(/^https:\/\/(www\.)?/,"").replace(/\/.*/,"")}</a>`:"The body's own website"}</dd></dl><div class="warn">${r.warn}</div></div></article>`).join("");
+let on=5;
+function drawDoc(){$("#docrows").innerHTML=D.map((d,i)=>`<div class="row"><button type="button" class="mk" data-i="${i}" aria-pressed="${i===on}" aria-label="Explain line ${i+1}: ${esc(d[0])}">${i+1}</button><span class="k" lang="${LANG}">${esc(d[0])}</span><span class="v" lang="${LANG}">${esc(d[1])}</span></div>`).join("");
+$("#notes").innerHTML=D.map((d,i)=>`<li class="${i===on?"on":""}"${i===on?' aria-current="true"':""}><span class="n">${i+1}</span><div><p><b lang="${LANG}">${esc(d[0])}</b>: ${esc(d[2])}</p><p class="safe"><b>Accurate wording:</b> ${esc(W[i])}</p></div></li>`).join("")}
+$("#docrows").addEventListener("click",e=>{const b=e.target.closest(".mk");if(!b)return;on=+b.dataset.i;drawDoc();const li=$("#notes").children[on];if(li&&matchMedia("(max-width:860px)").matches)li.scrollIntoView({block:"nearest",behavior:"smooth"})});
+drawDoc();
+
+const CYR={"а":"a","б":"b","в":"v","г":"g","д":"d","ђ":"dj","е":"e","ж":"z","з":"z","и":"i","ј":"j","к":"k","л":"l","љ":"lj","м":"m","н":"n","њ":"nj","о":"o","п":"p","р":"r","с":"s","т":"t","ћ":"c","у":"u","ф":"f","х":"h","ц":"c","ч":"c","џ":"dz","ш":"s"};
+const norm=s=>s.toLowerCase().replace(/[Ѐ-ӿ]/g,c=>CYR[c]??c).replace(/đ/g,"dj").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[’`]/g,"'").replace(/\s+/g," ").trimStart();
+const FOOT=/^(strana|stranica|page|pagina|pag\.|blad)\s*\d/i;
+const SUB=["naam","naziv","poslovno ime","denominazione","ragione sociale","company name","adres","bezoekadres","postadres","geboortedatum","geboorteplaats","datum in functie","functie","titel","bevoegdheid","ingeschreven onder kvk-nummer","ingeschreven onder","name","full name","address","residential address","nationality","date of birth","id card","id card number","passport","passport number","date of appointment","appointed on","number of shares","shares","ime i prezime","ime","prezime","adresa","jmbg","datum rodjenja","datum imenovanja","udio","drzavljanstvo","nome","cognome","codice fiscale","nato a","nata a","residenza","domicilio","quota","carica","data nomina","durata in carica"];
+const PRIM=["naam","name","full name","ime i prezime","ime","nome","denominazione","naziv"];
+function parseText(t,P){
+ const lines=t.split(/\r?\n/).map(x=>x.replace(/ /g," ").trim()).filter(Boolean);
+ const keys=[];P.forEach((p,i)=>p.k.forEach(k=>keys.push({i,k:norm(k)})));keys.sort((a,b)=>b.k.length-a.k.length);
+ const sub=SUB.map(norm).sort((a,b)=>b.length-a.length),prim=PRIM.map(norm);
+ const starts=(n,k)=>n.startsWith(k)&&(n.length===k.length||/^[\s:.\-–—|(\/]/.test(n.slice(k.length)));
+ const match=line=>{const n=norm(line);for(const x of keys)if(starts(n,x.k))return x;return null};
+ const subOf=line=>{const n=norm(line);for(const k of sub)if(starts(n,k))return k;return null};
+ const cut=(line,kl)=>{for(let p=1;p<=line.length;p++)if(norm(line.slice(0,p)).length>=kl)return p;return line.length};
+ const val=(line,kl)=>line.slice(cut(line,kl)).replace(/^[\s:.\-–—|\/]+/,"");
+ const out=[];
+ for(let j=0;j<lines.length;j++){const x=match(lines[j]);if(!x)continue;
+  let v=val(lines[j],x.k.length);
+  if(!v){// a section header: read what sits under it
+   const names=[],other=[];
+   while(j+1<lines.length&&!FOOT.test(lines[j+1])){const nx=lines[j+1],sk=subOf(nx);
+    if(sk){const sv=val(nx,sk.length);if(sv)(prim.includes(sk)?names:other).push(sv);j++;continue}
+    if(match(nx))break;
+    if(names.length||other.length)break;
+    names.push(nx);j++;if(names.length>=3)break}
+   v=(names.length?names:other.slice(0,1)).join("; ")}
+  out.push({i:x.i,v})}
+ const clean=out.filter((o,k)=>o.v||!(out[k+1]&&out[k+1].i===o.i));
+ return{out:clean,total:lines.length}}
+const AL=[["Handelsnaam", "Statutaire naam", "Name"], ["KvK-nummer", "KVK number", "Kvk nummer", "Chamber of Commerce number"], ["Legal form"], ["Datum akte van oprichting", "Date of incorporation", "Oprichting"], ["Adres", "Vestigingsadres", "Visiting address", "Address"], ["Sole shareholder"], ["Bestuurders", "Board member", "Director"], ["Gevolmachtigden", "Authorised representative", "Authorized representative"], ["Activities", "SBI-code", "Activiteit"]],EXTRA=[{"k": ["RSIN"], "name": "RSIN", "ex": "Tax ID number for legal entities. Use it to match documents.", "w": "Keep it in your notes. No need to publish it."}, {"k": ["Raad van commissarissen", "Commissaris", "Commissarissen", "Supervisory board"], "name": "Commissaris", "ex": "Supervisory board member. Oversees the board. Not an owner.", "w": "“a member of the supervisory board”"}, {"k": ["Statutaire zetel", "Corporate seat"], "name": "Statutaire zetel", "ex": "The city named in the company's articles. It can differ from the real address.", "w": "“incorporated in [city]”"}],SAMPLE="Uittreksel Handelsregister Kamer van Koophandel\nKVK-nummer 00000000\nRechtspersoon\nRSIN 000000000\nRechtsvorm Besloten Vennootschap\nStatutaire naam Polder Agri Holding B.V.\nStatutaire zetel Rotterdam\nDatum akte van oprichting 09-02-2016\nBezoekadres Example Plaza 1, 3000AA Rotterdam\nActiviteiten SBI-code: 64.21 - Financiële holdings\nEnig aandeelhouder\nTulp Invest B.V.\nBestuurder\nExample Trust Services B.V.\nGevolmachtigde J. de Vries\nBlad 1 van 2";
+const P=D.map((d,i)=>({k:[d[0],...(AL[i]||[])],name:d[0],ex:d[2],w:W[i]})).concat(EXTRA);
+function parse(){const r=parseText($("#pin").value,P);
+$("#pout").innerHTML=r.out.map(o=>{const p=P[o.i];return `<div class="hit"><b lang="${LANG}">${esc(p.name)}</b><div class="src" lang="${LANG}">${esc(o.v||"(no value found)")}</div><p>${esc(p.ex)}</p><p class="safe"><b>Accurate wording:</b> ${esc(p.w)}</p></div>`}).join("");
+$("#pstat").textContent=!r.total?"":r.out.length?`Found ${r.out.length} known fields in ${r.total} lines. Page headers, footers and unknown lines are left out.`:"No known fields found. Paste the text of a company extract from this country. If you copied it from a PDF, paste it into a plain text editor first, then copy it again."}
+$("#pin").addEventListener("input",parse);
+$("#psample").addEventListener("click",()=>{$("#pin").value=SAMPLE;parse();$("#pin").focus()});
+function drawG(){const q=$("#q").value.trim().toLowerCase();const rows=G.filter(g=>!q||g.join(" ").toLowerCase().includes(q));
+$("#gl tbody").innerHTML=rows.map(g=>`<tr><td lang="${LANG}">${esc(g[0])}</td><td>${esc(g[1])}</td><td>${esc(g[2])}</td><td>${esc(g[3])}</td></tr>`).join("");$("#none").hidden=rows.length>0}
+$("#q").addEventListener("input",drawG);drawG();
+$("#trapl").innerHTML=T.map(t=>`<div class="trap"><h3>${t[0]}</h3><p>${t[1]}</p></div>`).join("");
+$("#steps").innerHTML=S.map((s,i)=>`<div class="s"><div class="n">${i+1}</div><div><h3>${s[0]}</h3><p style="margin:4px 0 0">${s[1]}</p></div></div>`).join("");
+}</script></body></html>

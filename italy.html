@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paper Trail Abroad: Italy</title>
+<meta name="description" content="A free guide for U.S. journalists to find, read and verify public records abroad. Prototype: Italy.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1420);--ink:light-dark(#16233b,#e6ebf5);--soft:light-dark(#5a6680,#9aa6bf);--line:light-dark(#d9dfeb,#26324a);--zone:light-dark(#f1f4fa,#151d2d);--blue:light-dark(#1f3a8a,#8fb0ff);--red:light-dark(#c8342a,#ff7a6e);--strip:light-dark(#16233b,#0a0f18);--paper:light-dark(#fbfaf6,#121a28)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.2vw,34px);margin-bottom:10px}h3{font-size:20px}
+a{color:var(--blue)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.strip{background:var(--strip);color:#fff;padding:28px max(5vw,16px) 30px}
+.strip p{color:#c9d3e8;max-width:62ch;margin:10px 0 0}
+.strip .countries{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.strip .countries span,.strip .countries a{text-decoration:none;font-size:14px;padding:4px 10px;border-radius:99px;border:1px solid #3a4a6b;color:#c9d3e8}
+.strip .countries a{color:#fff;border-color:#8fa3c8}.strip .countries a:hover{border-color:#fff}.strip .countries .on{border-color:#ff7a6e;color:#fff}
+.stamp{display:inline-block;border:2px solid #ff7a6e;color:#ff7a6e;padding:2px 10px;border-radius:4px;font:600 13px "IBM Plex Sans Condensed",sans-serif;transform:rotate(-3deg);margin-bottom:12px}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+.nav a{flex:none;text-decoration:none;color:var(--ink);padding:10px 14px;border-radius:6px;font-weight:500}.nav a:hover{background:var(--zone)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+html{scroll-padding-top:72px}
+.finder{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:start}
+@media(max-width:800px){.finder{grid-template-columns:minmax(0,1fr)}}
+.leads{display:grid;gap:8px}
+.leads button{all:unset;cursor:pointer;display:block;padding:14px 16px;border:1px solid var(--line);border-radius:8px;min-height:44px;background:var(--bg)}
+.leads button b{display:block;font-size:17px}.leads button span{color:var(--soft);font-size:14px}
+.leads button[aria-pressed=true]{border-color:var(--blue);background:var(--zone);box-shadow:inset 4px 0 0 var(--blue)}
+.leads button:focus-visible,input:focus-visible,.mk:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.route{border:1px solid var(--line);border-radius:10px;background:var(--zone);padding:22px;position:relative}
+.route ol{margin:12px 0 0;padding-left:22px}.route li{margin:8px 0}
+.route .where{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{display:inline-block;padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:var(--bg);font-size:14px;white-space:nowrap}
+.chip.r{border-color:var(--red);color:var(--red)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.card header{background:var(--zone);padding:16px 18px;border-bottom:1px solid var(--line)}
+.card header small{color:var(--soft);display:block;margin-top:4px}
+.card .b{padding:16px 18px;flex:1}.card dl{margin:0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:6px 10px;font-size:15px}
+.card dt{color:var(--soft)}.card dd{margin:0}
+.card .warn{margin-top:12px;padding:10px 12px;border-left:3px solid var(--red);background:var(--zone);font-size:15px}
+.zone{background:var(--zone)}
+.reader{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:24px;align-items:start}
+@media(max-width:860px){.reader{grid-template-columns:minmax(0,1fr)}}
+.doc{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:22px 22px 18px;box-shadow:0 1px 0 var(--line)}
+.doc .dh{text-align:center;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:6px}
+.doc .dh b{display:block;font-size:15px;letter-spacing:.04em;text-transform:uppercase}.doc .dh small{color:var(--soft)}
+.doc .row{display:grid;grid-template-columns:2.2em minmax(0,11em) minmax(0,1fr);gap:8px;align-items:baseline;padding:8px 0;border-bottom:1px dashed var(--line)}
+.doc .row .k{color:var(--soft);font-size:14px}.doc .row .v{font-weight:500}
+.mk{all:unset;cursor:pointer;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--red);color:var(--red);font:600 13px "IBM Plex Sans Condensed",sans-serif}
+.mk[aria-pressed=true]{background:var(--red);color:var(--bg)}
+.notes{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.notes li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);transition:border-color .15s}
+.notes li .n{font:600 16px "IBM Plex Sans Condensed",sans-serif;color:var(--red)}
+.notes li.on{border-color:var(--red);box-shadow:inset 4px 0 0 var(--red)}
+.notes li p{margin:0;font-size:15px}
+.safe{margin:6px 0 0;font-size:14px;color:var(--blue)}.safe b{font-weight:600}
+.paste{margin-top:28px;border:1px solid var(--line);border-radius:10px;padding:20px;background:var(--bg)}
+.paste textarea{display:block;width:100%;min-height:150px;margin:10px 0;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--zone);color:var(--ink)}
+.paste textarea:focus-visible,.paste button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.paste .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.paste button{font:500 15px "IBM Plex Sans",sans-serif;padding:10px 16px;min-height:44px;border-radius:8px;border:1px solid var(--blue);background:var(--bg);color:var(--blue);cursor:pointer}
+.pout{display:grid;gap:8px;margin-top:14px}.pout .hit{padding:10px 12px;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:8px;background:var(--bg)}
+.pout .hit p{margin:4px 0 0;font-size:15px}.pout .hit .src{font:14px ui-monospace,Menlo,Consolas,monospace;color:var(--soft);overflow-wrap:anywhere}
+.access{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:16px}
+.access div{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg)}
+.access h3{font-size:17px;margin-bottom:6px}.access p{margin:0;font-size:15px}
+.access div.g{border-left:3px solid var(--red)}
+.search{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 16px}
+input[type=search]{font:16px "IBM Plex Sans",sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:min(100%,420px);min-height:44px}
+table{border-collapse:collapse;width:100%;background:var(--bg)}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--soft);font-weight:500}td:first-child{font-weight:600;white-space:nowrap}
+.empty{color:var(--soft);padding:14px 0}
+.traps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.trap{border-top:3px solid var(--red);padding:14px 2px 4px}.trap p{margin:6px 0 0;color:var(--soft)}
+.steps{max-width:760px}.steps .s{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.steps .n{font:600 28px "IBM Plex Sans Condensed",sans-serif;color:var(--blue)}
+.note{font-size:14px;color:var(--soft)}
+footer{border-top:1px solid var(--line)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft);font-weight:400}.stack td:empty{display:none}.doc .row{grid-template-columns:2.2em minmax(0,1fr)}.doc .row .v{grid-column:2}}
+@media(prefers-reduced-motion:no-preference){.route{animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body><div role="note" style="background:light-dark(#fff4d6,#3a2e0c);color:light-dark(#5a3d00,#ffe3a1);border-bottom:2px solid light-dark(#e0a800,#b8860b);padding:10px max(5vw,16px);font:600 15px/1.4 'IBM Plex Sans',system-ui,sans-serif;text-align:center">Prototype. Not yet checked by local experts or a lawyer. Do not rely on it for publication.</div>
+
+<div class="strip"><div class="wrap">
+<span class="stamp">Prototype · Italy</span>
+<h1>Paper Trail Abroad: Italy</h1>
+<p>Your lead points to Italy. Here is which public record to pull, how to read it, and where it can mislead you. Written for U.S. reporters who don't read the language.</p>
+<div class="countries" aria-label="Countries"><a href="index.html">Montenegro · prototype</a><a href="italy.html" class="on" aria-current="page">Italy · prototype</a><a href="mexico.html">Mexico · prototype</a><a href="netherlands.html">Netherlands · draft</a><a href="start.html">Other countries: start here</a><a href="before-you-quote.html">Before you quote</a><a href="records-requests.html">Records requests</a><a href="about.html">About and contact</a></div>
+</div></div>
+
+<nav class="nav" aria-label="Sections"><a href="#finder">Start from your lead</a><a href="#access">What you can get</a><a href="#records">Records</a><a href="#reader">Read a record</a><a href="#paste">Paste a record</a><a href="#glossary">Glossary</a><a href="#traps">Verification traps</a><a href="#example">Worked example</a><a href="before-you-quote.html">Before you quote</a><a href="records-requests.html">Records requests</a><a href="#about">About</a></nav>
+
+<section class="band" id="finder"><div class="wrap">
+<h2>What do you have?</h2>
+<p class="note" style="margin:0 0 16px">Pick the lead you're starting from. The route updates on the right.</p>
+<div class="finder"><div class="leads" id="leads" role="group" aria-label="Your lead"></div><div id="route" aria-live="polite"></div></div>
+</div></section>
+
+<section class="band zone" id="access"><div class="wrap">
+<h2>What you can and can't get here</h2>
+<p style="max-width:65ch;margin:0">Before you start: what is public in Italy, what courts release, what privacy rules hide, and whether the records turn up in a Google search. Reporters asked for this up front.</p>
+<div class="access"><div><h3>Public and free</h3><p>Basic company search, public contracts (ANAC, also as open data), Supreme Court rulings, and each public body's “Amministrazione trasparente” page with officials' pay and assets.</p></div><div><h3>Public but paid or behind an Italian ID</h3><p>Company extracts cost a few euros. Property records and lower-court civil rulings need an Italian digital ID (SPID, CIE or CNS). Land registry searches cost a fee.</p></div><div><h3>What courts keep and release</h3><p>Supreme Court rulings are free online. Civil rulings of lower courts since 2016 are in a Ministry database (Italian ID needed). Lower-court criminal judgments are not online: ask the court registry (cancelleria) or the lawyers.</p></div><div><h3>Hidden by privacy rules</h3><p>Private people's names are pseudonymized in rulings. The register of real owners is not working and will open only to people who show a legitimate interest. Trust companies (fiduciarie) hide their clients.</p></div><div><h3>Officials' money</h3><p>Elected and political office holders publish a CV, pay and asset declaration on their body's website. Spouses' and relatives' assets appear only if they consent.</p></div><div class="g"><h3>Can you Google it?</h3><p>Partly. “Amministrazione trasparente” pages and ANAC open data often show up. Company extracts and property records do not: they sit behind payments and logins. Commercial sites copy basic company data into Google, so check it against the official extract.</p></div></div>
+</div></section>
+
+<section class="band" id="records"><div class="wrap">
+<h2>The five records to know</h2>
+<p class="note" style="margin:0 0 18px">Official sources first. Portals change: if a link breaks, search the institution's name in Italian.</p>
+<div class="cards" id="cards"></div>
+</div></section>
+
+<section class="band zone" id="reader"><div class="wrap">
+<h2>Read a record: a company extract, line by line</h2>
+<p style="max-width:65ch;margin:0 0 18px">This is what a company page in the Italian business register looks like, in the original language. Tap a number to see what each line tells you, what it does not, and how to describe it accurately.</p>
+<div class="reader">
+<div class="doc" role="group" aria-label="Sample company register extract">
+<div class="dh"><b lang="it">Visura ordinaria · Registro delle Imprese</b><small>Sample extract · invented company, real layout</small></div>
+<div id="docrows"></div>
+</div>
+<ol class="notes" id="notes" aria-live="polite"></ol>
+</div>
+<div class="paste" id="paste">
+<h3>Paste a record</h3>
+<p style="margin:6px 0 0;max-width:62ch">Found an extract of your own? Paste its text below. The tool spots the fields it knows and explains each one, with accurate wording for your story. It runs in your browser: nothing you paste is sent anywhere.</p>
+<label for="pin" class="note" style="display:block;margin-top:10px">Extract text</label>
+<textarea id="pin" spellcheck="false" placeholder="Paste the text of a company extract here"></textarea>
+<div class="bar"><button type="button" id="psample">Try the sample extract</button><span class="note" id="pstat" aria-live="polite"></span></div>
+<div class="pout" id="pout"></div>
+</div>
+</div></section>
+
+<section class="band" id="glossary"><div class="wrap">
+<h2>Glossary, translated in context</h2>
+<p style="max-width:65ch;margin:0">Each term gives the closest U.S. idea and what it does <em>not</em> mean. Search in English or Italian.</p>
+<div class="search"><input type="search" id="q" placeholder="Try “owner”, “S.r.l.” or “final”" aria-label="Search the glossary"></div>
+<div class="scroll"><table class="stack" id="gl"><thead><tr><th>Term</th><th>Closest U.S. idea</th><th>Watch out</th><th>Found in</th></tr></thead><tbody></tbody></table></div>
+<p class="empty" id="none" hidden>No term matches. Try a shorter word.</p>
+<div class="paste" style="max-width:760px"><h3>Before you quote</h3><p style="margin:8px 0 0">Machine translation is fine for reading a Italian record. Before you quote it, or write what it means for a person, get a human translation of the few lines your story needs. One wrong word changes the story: <em>amministratore</em> (a director, not an “administrator”). If you need an official stamped translation, look for a <em>traduzione asseverata</em> (sworn translation). A newsroom rarely needs the stamp.</p><p style="margin:10px 0 0"><a href="before-you-quote.html">Step by step: when machine translation is enough, and how to find a translator</a></p></div>
+</div></section>
+
+<section class="band zone" id="traps"><div class="wrap">
+<h2>Six ways an Italian record can fool you</h2>
+<div class="traps" id="trapl"></div>
+</div></section>
+
+<section class="band" id="example"><div class="wrap">
+<h2>Worked example: from an Iowa deed to a Milan trust company</h2>
+<p class="note">Sample case: the company and people are invented to show the method.</p>
+<div class="steps" id="steps"></div>
+</div></section>
+
+<footer class="band zone" id="about"><div class="wrap" style="max-width:760px">
+<h2>About this prototype</h2>
+<p>Paper Trail Abroad is a free, open guide for U.S. journalists to find, read and verify company, property, court and procurement records abroad. This page is an early model for one of four launch countries: Montenegro, Italy, Mexico and the Netherlands. More countries are added through an open contribution template.</p>
+<p>It links to existing tools instead of copying them: the <a href="https://id.occrp.org/databases">OCCRP Investigative Dashboard catalogue</a>, <a href="https://aleph.occrp.org">OCCRP Aleph</a>, <a href="https://opencorporates.com">OpenCorporates</a> and <a href="https://gijn.org/resource/researching-corporations-and-their-owners/">GIJN's company research guide</a>. What it adds is the route from your lead, the record explained line by line with accurate wording, a reader for extracts you paste in, the terms in context, and the traps.</p>
+<p>Built by <a href="https://www.bojanamitrovic.com">Bojana Mitrović</a>, researcher and journalist.</p>
+<p class="note">Prototype, December 2026. Each published page will show the date it was last checked and a form to report an error. Portal details must be checked by hand before publication. Accurate wording is a guide to precise reporting, not legal advice.</p>
+<p><a href="about.html">About this guide and contact</a></p></div></footer>
+
+<script>{
+const R={
+ri:{t:"Company register (Registro delle Imprese)",me:"Registro delle Imprese · Camere di Commercio",url:"https://www.registroimprese.it",run:"Italy's Chambers of Commerce, public offices that keep company records",tells:"Name, tax code, Chamber registration number (REA), official address, legal email address (PEC, a certified email that counts as a formal letter), status, directors, and for an S.r.l. its members and their shares. The company file adds the last financial statement.",cost:"Search is free. A current extract (visura ordinaria) for a company costs about €5 online, a historical one about €6, a file with the last financial statement about €10.",search:"Company name or tax code (codice fiscale).",warn:"The register of real owners (beneficial owners) is not working. When it opens, journalists will have to apply to a Chamber of Commerce and explain why they need the data. A trust company (fiduciaria) listed as member hides who is behind it."},
+cat:{t:"Property: cadastre and land registry",me:"Catasto e Pubblicità immobiliare · Agenzia delle Entrate",url:"https://www.agenziaentrate.gov.it",run:"Revenue Agency (Agenzia delle Entrate)",tells:"The cadastre (visura catastale) shows the parcel or unit, its holders and its cadastral income. The land registry search (ispezione ipotecaria) shows sale deeds, mortgages and seizures.",cost:"Cadastre extracts on other people's property are free online. Land registry searches cost a fee, paid online through Italy's state payment system (pagoPA).",search:"Municipality plus sheet, parcel and sub-unit (foglio, particella, subalterno), or a person's name for what they own today.",warn:"Online access needs an Italian digital ID (SPID, CIE or CNS), a login that usually only people with Italian documents can get. A U.S. reporter usually needs an Italian colleague or a paid records service that pulls the record for them. Trento and Bolzano, in the far north, use a separate land system."},
+anac:{t:"Public contracts (ANAC)",me:"Banca Dati Nazionale dei Contratti Pubblici",url:"https://www.anticorruzione.it/-/banca-dati-nazionale-dei-contratti-pubblici",run:"National Anti-Corruption Authority (ANAC), which tracks all public contracts",tells:"Each tender's ID code (CIG), the buying body, the winner, the amount and later changes. Also published as open data.",cost:"Free.",search:"CIG code, buying body or the company's tax code.",warn:"Search by CIG: it is printed on contracts, invoices and payment records. Subcontractors are often missing."},
+giu:{t:"Court decisions",me:"Corte di Cassazione · Banca dati di merito",url:"https://www.italgiure.giustizia.it/sncass/",run:"Supreme Court of Cassation and Ministry of Justice",tells:"Supreme Court rulings, free online. Civil rulings of lower and appeal courts since 2016 are in a Ministry of Justice database (Banca dati di merito).",cost:"Free. The Ministry database needs an Italian digital ID.",search:"Court, date, case number, words in the text.",warn:"Names are pseudonymized. Lower-court criminal judgments are not in a public database: ask the court registry (cancelleria) or the lawyers."},
+tra:{t:"Officials' assets and pay",me:"Amministrazione trasparente",url:"",run:"Each public body, on its own website",tells:"Every public body has an \"Amministrazione trasparente\" section with its political office holders: CV, pay, other roles, and asset declarations. Its tenders and contracts are there too.",cost:"Free.",search:"Go to the body's website, open Amministrazione trasparente, then the office holders section (titolari di incarichi politici).",warn:"Self-declared and formats vary. Spouse and relatives' data appear only if they consent. Check each property against the cadastre and each company role in the register."}};
+const L=[
+{id:"co",b:"A company name",s:"From a U.S. filing, deed or contract",go:["ri","anac","giu"],st:["Search the name on registroimprese.it. Note the tax code: from now on, search by it.","Buy the current extract (visura ordinaria). Write down directors, members and their shares, with dates.","If you need past owners, buy the historical extract (visura storica).","For money, buy the company file with the last financial statement.","Check ANAC for public contracts and the courts for disputes or insolvency."]},
+{id:"pe",b:"A person's name",s:"A business partner, official or buyer",go:["tra","ri","giu"],st:["If they hold public office, start with Amministrazione trasparente on their body's website.","A paid person search in the business register lists the companies where they hold roles.","Italian names repeat: confirm with the tax code, date and place of birth on the extract.","Court decisions hide names: search by case details you already know."]},
+{id:"pr",b:"A property",s:"A villa, farm or apartment",go:["cat","ri","giu"],st:["Find the municipality, sheet and parcel from a deed, a court auction notice or a company filing.","Get the cadastre extract: who holds which share, and the cadastral category.","Run a land registry search for sales, mortgages and seizures over time.","If the holder is a company, look it up in the business register."]},
+{id:"te",b:"A government contract",s:"A road, a hospital, a city tender",go:["anac","tra","ri"],st:["Find the CIG on the contract, the notice or a payment record.","Look it up in ANAC: buyer, winner, amount, changes to the contract.","Open the buyer's Amministrazione trasparente page for the award decision.","Look up the winner in the business register: age, members, directors."]},
+{id:"cs",b:"A court case",s:"A lawsuit, criminal case or insolvency",go:["giu","ri"],st:["If the case reached Italy's Supreme Court (Cassazione), search its free archive.","For civil cases, search the Ministry of Justice database by court and date. It needs an Italian digital ID.","For criminal cases, ask the court registry or the lawyers for the ruling.","Check whether the ruling is final (passata in giudicato) before you write it as settled."]}];
+const D=[
+["Denominazione","Lago Verde Agricola S.r.l.","Company name. “S.r.l.” is the closest thing to an LLC. Names change, so don't search by name for long."],
+["Codice fiscale","00000000000","Tax code, 11 digits for a company. It is the key: search by it from now on. It is also on invoices and contracts."],
+["Numero REA","MI - 0000000","Chamber of Commerce number. The letters are the province: MI is Milan, so the Milan Chamber holds the file."],
+["Data atto di costituzione","12/03/2018","Date of incorporation, day/month/year. A firm set up shortly before a purchase is worth a question."],
+["Stato attività","attiva","Active. Watch for “in liquidazione” (being wound up), “liquidazione giudiziale” (insolvency, the old “fallimento”) or “cancellata” (struck off)."],
+["Capitale sociale","10.000,00 €","Share capital. Italy uses a dot for thousands and a comma for decimals: this is ten thousand euros."],
+["Soci","Fiduciaria Nord S.p.A. · quota 100%","Member with 100%. Here it is a trust company holding the share for a client it does not name. The public record ends here."],
+["Amministratore unico","Mario Rossi","Sole director. Often a professional who sits on many boards. Report the role, not ownership."],
+["Sede legale","Milano (MI), Via Esempio 1","Registered seat. Many firms can share one accountant's address: search the address too."],
+["Domicilio digitale (PEC)","lagoverde@pec.example","Certified email. It is the company's legal address for formal messages: a good channel for a request for comment."]];
+const W=["“Lago Verde Agricola S.r.l., a company registered in Milan”", "Keep it in your notes to match documents. No need to publish it.", "Cite “Milan Chamber of Commerce records”.", "“incorporated in March 2018”", "“an active company, according to Italy’s business register”", "“with €10,000 in share capital”", "“wholly held through a trust company, Fiduciaria Nord”. Never name a client you cannot prove.", "“its sole director, Mario Rossi”. Not “its owner”.", "“registered at an address in Milan”", "Send your request for comment here and keep the delivery receipt."];
+const LANG="it",NOISE="Documento n. T 000000000 estratto dal Registro Imprese in data 03/12/2026";
+const G=[
+["S.r.l.","LLC","The most common company form. Members are listed in the register.","Business register"],
+["S.p.A.","Corporation","Shareholders are usually not in the basic extract.","Business register"],
+["socio unico","Sole member","Not proof of the beneficial owner.","Business register"],
+["amministratore unico","Sole director","Can be a hired professional with no stake.","Business register"],
+["legale rappresentante","Legal representative","Signs for the company; not an owner.","Business register"],
+["codice fiscale","Tax code","The safest key to search a company or person.","All records"],
+["partita IVA","VAT number","For companies it usually matches the tax code.","Business register, invoices"],
+["visura camerale","Company extract","Current state only, unless you buy the historical one.","Business register"],
+["fiduciaria","Trust company","Holds shares for an undisclosed client. A dead end in public records.","Business register"],
+["titolare effettivo","Beneficial owner","Separate register, not working and not open to the public.","Beneficial ownership register"],
+["bilancio","Financial statement","Filed yearly by companies; check notes for loans and parents.","Business register"],
+["foglio, particella, subalterno","Map sheet, parcel, unit","The address of a property in the cadastre.","Cadastre"],
+["rendita catastale","Cadastral income","A tax value. It is not the market price.","Cadastre"],
+["ipoteca","Mortgage","Names the lender, which can be a lead of its own.","Land registry"],
+["pignoramento","Seizure","A creditor has seized the property. Not yet a sale.","Land registry, courts"],
+["compravendita","Sale deed","Signed before a notary; shows buyer, seller and price.","Land registry"],
+["stazione appaltante","Contracting authority","The public body that buys.","ANAC"],
+["CIG","Tender code","The key to follow a contract and its payments.","ANAC, contracts"],
+["aggiudicatario","Winning bidder","Can be a consortium of several firms.","ANAC"],
+["interdittiva antimafia","Anti-mafia ban","Issued by the prefect; bars a firm from public contracts. Not a conviction.","Prefecture, courts"],
+["rinvio a giudizio","Indicted, sent to trial","Not a conviction.","Courts"],
+["patteggiamento","Negotiated sentence","A plea deal on the penalty. Say “agreed to a penalty”, not “admitted guilt”.","Courts"],
+["prescrizione","Statute of limitations ran out","The case is closed. It is not an acquittal.","Courts"],
+["passata in giudicato","Final","No ordinary appeal left. A first ruling can still be overturned.","Courts"]];
+const T=[
+["The digital ID wall","Property and many court records need an Italian digital ID (SPID, CIE or CNS), which a U.S. reporter rarely has. Plan for an Italian colleague or a records service."],
+["Trust companies","A fiduciaria listed as member holds shares for someone else. Write “held through a trust company”, never name a client you cannot prove."],
+["Tax value is not price","Rendita catastale is a tax figure. Take the price from the sale deed in the land registry."],
+["Indicted is not convicted","Rinvio a giudizio sends a case to trial. Prescrizione ends a case without an acquittal or a conviction."],
+["Numbers and dates","1.000.000,00 € is one million euros. 03/12/2018 is 3 December, not March 12."],
+["Translation drift","Machine translation turns “amministratore” into “administrator”, which in English sounds like a bankruptcy role. It means director."]];
+const S=[
+["Lead","An Iowa county deed shows farmland bought by “Midwest Grain Holdings LLC”. A state filing lists its parent: “Lago Verde Agricola S.r.l., Milano”."],
+["Register","The visura shows a firm set up in 2018 with €10,000 in capital. Its only member is a trust company, and its sole director is Mario Rossi."],
+["Follow the director","A paid person search shows Rossi directs a dozen firms, all at one accountant's address in Milan. He is a professional director, not the owner."],
+["Follow the money","The company file has the last financial statement. A note mentions a loan from a parent company in Luxembourg: the next register to check."],
+["Verify","Write what the records prove and what they don't: the owner is hidden behind a trust company. Ask the company for comment through its PEC, the certified email address on the extract."]];
+const $=s=>document.querySelector(s),esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let cur="co";try{cur=localStorage.getItem("pta-lead")||cur}catch(e){}
+function drawLeads(){$("#leads").innerHTML=L.map(l=>`<button type="button" data-id="${l.id}" aria-pressed="${l.id===cur}"><b>${l.b}</b><span>${l.s}</span></button>`).join("");
+const l=L.find(x=>x.id===cur)||L[0];
+$("#route").innerHTML=`<div class="route" key="${l.id}"><h3>Route: ${l.b.toLowerCase()}</h3><div class="where">${l.go.map((g,i)=>`<a class="chip${i?"":" r"}" href="#rec-${g}">${i?"Then: ":"Start: "}${R[g].t}</a>`).join("")}</div><ol>${l.st.map(s=>`<li>${s}</li>`).join("")}</ol></div>`}
+$("#leads").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=b.dataset.id;try{localStorage.setItem("pta-lead",cur)}catch(e){}drawLeads()});
+drawLeads();
+$("#cards").innerHTML=Object.entries(R).map(([k,r])=>`<article class="card" id="rec-${k}"><header><h3>${r.t}</h3><small lang="${LANG}">${r.me}</small></header><div class="b"><dl><dt>Run by</dt><dd>${r.run}</dd><dt>Tells you</dt><dd>${r.tells}</dd><dt>Search by</dt><dd>${r.search}</dd><dt>Cost</dt><dd>${r.cost}</dd><dt>Go to</dt><dd>${r.url?`<a href="${r.url}">${r.url.replace(/^https:\/\/(www\.)?/,"").replace(/\/.*/,"")}</a>`:"The body's own website"}</dd></dl><div class="warn">${r.warn}</div></div></article>`).join("");
+let on=6;
+function drawDoc(){$("#docrows").innerHTML=D.map((d,i)=>`<div class="row"><button type="button" class="mk" data-i="${i}" aria-pressed="${i===on}" aria-label="Explain line ${i+1}: ${esc(d[0])}">${i+1}</button><span class="k" lang="${LANG}">${esc(d[0])}</span><span class="v" lang="${LANG}">${esc(d[1])}</span></div>`).join("");
+$("#notes").innerHTML=D.map((d,i)=>`<li class="${i===on?"on":""}"${i===on?' aria-current="true"':""}><span class="n">${i+1}</span><div><p><b lang="${LANG}">${esc(d[0])}</b>: ${esc(d[2])}</p><p class="safe"><b>Accurate wording:</b> ${esc(W[i])}</p></div></li>`).join("")}
+$("#docrows").addEventListener("click",e=>{const b=e.target.closest(".mk");if(!b)return;on=+b.dataset.i;drawDoc();const li=$("#notes").children[on];if(li&&matchMedia("(max-width:860px)").matches)li.scrollIntoView({block:"nearest",behavior:"smooth"})});
+drawDoc();
+
+const CYR={"а":"a","б":"b","в":"v","г":"g","д":"d","ђ":"dj","е":"e","ж":"z","з":"z","и":"i","ј":"j","к":"k","л":"l","љ":"lj","м":"m","н":"n","њ":"nj","о":"o","п":"p","р":"r","с":"s","т":"t","ћ":"c","у":"u","ф":"f","х":"h","ц":"c","ч":"c","џ":"dz","ш":"s"};
+const norm=s=>s.toLowerCase().replace(/[Ѐ-ӿ]/g,c=>CYR[c]??c).replace(/đ/g,"dj").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[’`]/g,"'").replace(/\s+/g," ").trimStart();
+const FOOT=/^(strana|stranica|page|pagina|pag\.|blad)\s*\d/i;
+const SUB=["naam","naziv","poslovno ime","denominazione","ragione sociale","company name","adres","bezoekadres","postadres","geboortedatum","geboorteplaats","datum in functie","functie","titel","bevoegdheid","ingeschreven onder kvk-nummer","ingeschreven onder","name","full name","address","residential address","nationality","date of birth","id card","id card number","passport","passport number","date of appointment","appointed on","number of shares","shares","ime i prezime","ime","prezime","adresa","jmbg","datum rodjenja","datum imenovanja","udio","drzavljanstvo","nome","cognome","codice fiscale","nato a","nata a","residenza","domicilio","quota","carica","data nomina","durata in carica"];
+const PRIM=["naam","name","full name","ime i prezime","ime","nome","denominazione","naziv"];
+function parseText(t,P){
+ const lines=t.split(/\r?\n/).map(x=>x.replace(/ /g," ").trim()).filter(Boolean);
+ const keys=[];P.forEach((p,i)=>p.k.forEach(k=>keys.push({i,k:norm(k)})));keys.sort((a,b)=>b.k.length-a.k.length);
+ const sub=SUB.map(norm).sort((a,b)=>b.length-a.length),prim=PRIM.map(norm);
+ const starts=(n,k)=>n.startsWith(k)&&(n.length===k.length||/^[\s:.\-–—|(\/]/.test(n.slice(k.length)));
+ const match=line=>{const n=norm(line);for(const x of keys)if(starts(n,x.k))return x;return null};
+ const subOf=line=>{const n=norm(line);for(const k of sub)if(starts(n,k))return k;return null};
+ const cut=(line,kl)=>{for(let p=1;p<=line.length;p++)if(norm(line.slice(0,p)).length>=kl)return p;return line.length};
+ const val=(line,kl)=>line.slice(cut(line,kl)).replace(/^[\s:.\-–—|\/]+/,"");
+ const out=[];
+ for(let j=0;j<lines.length;j++){const x=match(lines[j]);if(!x)continue;
+  let v=val(lines[j],x.k.length);
+  if(!v){// a section header: read what sits under it
+   const names=[],other=[];
+   while(j+1<lines.length&&!FOOT.test(lines[j+1])){const nx=lines[j+1],sk=subOf(nx);
+    if(sk){const sv=val(nx,sk.length);if(sv)(prim.includes(sk)?names:other).push(sv);j++;continue}
+    if(match(nx))break;
+    if(names.length||other.length)break;
+    names.push(nx);j++;if(names.length>=3)break}
+   v=(names.length?names:other.slice(0,1)).join("; ")}
+  out.push({i:x.i,v})}
+ const clean=out.filter((o,k)=>o.v||!(out[k+1]&&out[k+1].i===o.i));
+ return{out:clean,total:lines.length}}
+const AL=[["Ragione sociale"], ["Codice fiscale e n.iscr. al Registro Imprese", "Codice fiscale e numero di iscrizione", "C.F."], ["N. REA", "Numero repertorio economico amministrativo"], ["Data costituzione", "Costituita con atto del", "Data atto"], ["Stato attivita'", "Stato impresa", "Stato"], ["Capitale sociale in Euro", "Capitale"], ["Soci e titolari di diritti su azioni e quote", "Elenco soci", "Socio unico", "Soci e titolari"], ["Amministratore", "Amministratori", "Consiglio di amministrazione", "Presidente del consiglio di amministrazione"], ["Indirizzo Sede legale", "Sede"], ["Domicilio digitale/PEC", "Indirizzo PEC", "PEC"]],EXTRA=[{"k": ["Partita IVA", "P.IVA"], "name": "Partita IVA", "ex": "VAT number. For a company it is usually the same as the tax code.", "w": "Keep it in your notes. No need to publish it."}, {"k": ["Forma giuridica"], "name": "Forma giuridica", "ex": "Legal form, such as S.r.l. (like an LLC) or S.p.A. (a corporation).", "w": "“a limited liability company”"}, {"k": ["Attività prevalente", "Attivita' prevalente", "Attività esercitata", "Oggetto sociale"], "name": "Attività", "ex": "The business activity the company registered. It may do something else in practice.", "w": "“registered to [activity]”, not “a [activity] company”."}, {"k": ["Data iscrizione", "Data di iscrizione"], "name": "Data iscrizione", "ex": "The date the company entered the register.", "w": "“registered in [month, year]”"}, {"k": ["Sindaci", "Collegio sindacale", "Revisore"], "name": "Sindaci", "ex": "Statutory auditors. They check the books. They are not owners.", "w": "“its statutory auditor”"}],SAMPLE="Registro Imprese - Archivio ufficiale della CCIAA\nVISURA ORDINARIA SOCIETA' DI CAPITALE\nDENOMINAZIONE: LAGO VERDE AGRICOLA S.R.L.\nForma giuridica: societa' a responsabilita' limitata\nSede legale: MILANO (MI) VIA ESEMPIO 1\nDomicilio digitale/PEC: lagoverde@pec.example\nCodice fiscale e n.iscr. al Registro Imprese\n00000000000\nPartita IVA: 00000000000\nNumero REA: MI - 0000000\nData atto di costituzione: 12/03/2018\nStato attività: attiva\nCapitale sociale in Euro: 10.000,00\nSoci e titolari di diritti su azioni e quote\nFIDUCIARIA NORD S.P.A. - quota 100%\nAmministratore unico: ROSSI MARIO\nPagina 1 di 3";
+const P=D.map((d,i)=>({k:[d[0],...(AL[i]||[])],name:d[0],ex:d[2],w:W[i]})).concat(EXTRA);
+function parse(){const r=parseText($("#pin").value,P);
+$("#pout").innerHTML=r.out.map(o=>{const p=P[o.i];return `<div class="hit"><b lang="${LANG}">${esc(p.name)}</b><div class="src" lang="${LANG}">${esc(o.v||"(no value found)")}</div><p>${esc(p.ex)}</p><p class="safe"><b>Accurate wording:</b> ${esc(p.w)}</p></div>`}).join("");
+$("#pstat").textContent=!r.total?"":r.out.length?`Found ${r.out.length} known fields in ${r.total} lines. Page headers, footers and unknown lines are left out.`:"No known fields found. Paste the text of a company extract from this country. If you copied it from a PDF, paste it into a plain text editor first, then copy it again."}
+$("#pin").addEventListener("input",parse);
+$("#psample").addEventListener("click",()=>{$("#pin").value=SAMPLE;parse();$("#pin").focus()});
+function drawG(){const q=$("#q").value.trim().toLowerCase();const rows=G.filter(g=>!q||g.join(" ").toLowerCase().includes(q));
+$("#gl tbody").innerHTML=rows.map(g=>`<tr><td lang="${LANG}">${esc(g[0])}</td><td>${esc(g[1])}</td><td>${esc(g[2])}</td><td>${esc(g[3])}</td></tr>`).join("");$("#none").hidden=rows.length>0}
+$("#q").addEventListener("input",drawG);drawG();
+$("#trapl").innerHTML=T.map(t=>`<div class="trap"><h3>${t[0]}</h3><p>${t[1]}</p></div>`).join("");
+$("#steps").innerHTML=S.map((s,i)=>`<div class="s"><div class="n">${i+1}</div><div><h3>${s[0]}</h3><p style="margin:4px 0 0">${s[1]}</p></div></div>`).join("");
+}</script></body></html>

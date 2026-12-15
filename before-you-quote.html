@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paper Trail Abroad: before you quote</title>
+<meta name="description" content="A free guide for U.S. journalists to find, read and verify public records abroad. When machine translation is enough, when to get a human translator, and how to find one.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1420);--ink:light-dark(#16233b,#e6ebf5);--soft:light-dark(#5a6680,#9aa6bf);--line:light-dark(#d9dfeb,#26324a);--zone:light-dark(#f1f4fa,#151d2d);--blue:light-dark(#1f3a8a,#8fb0ff);--red:light-dark(#c8342a,#ff7a6e);--strip:light-dark(#16233b,#0a0f18);--paper:light-dark(#fbfaf6,#121a28)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.2vw,34px);margin-bottom:10px}h3{font-size:20px}
+a{color:var(--blue)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.strip{background:var(--strip);color:#fff;padding:28px max(5vw,16px) 30px}
+.strip p{color:#c9d3e8;max-width:62ch;margin:10px 0 0}
+.strip .countries{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.strip .countries span,.strip .countries a{text-decoration:none;font-size:14px;padding:4px 10px;border-radius:99px;border:1px solid #3a4a6b;color:#c9d3e8}
+.strip .countries a{color:#fff;border-color:#8fa3c8}.strip .countries a:hover{border-color:#fff}.strip .countries .on{border-color:#ff7a6e;color:#fff}
+.stamp{display:inline-block;border:2px solid #ff7a6e;color:#ff7a6e;padding:2px 10px;border-radius:4px;font:600 13px "IBM Plex Sans Condensed",sans-serif;transform:rotate(-3deg);margin-bottom:12px}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+.nav a{flex:none;text-decoration:none;color:var(--ink);padding:10px 14px;border-radius:6px;font-weight:500}.nav a:hover{background:var(--zone)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+html{scroll-padding-top:72px}
+.finder{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:start}
+@media(max-width:800px){.finder{grid-template-columns:minmax(0,1fr)}}
+.leads{display:grid;gap:8px}
+.leads button{all:unset;cursor:pointer;display:block;padding:14px 16px;border:1px solid var(--line);border-radius:8px;min-height:44px;background:var(--bg)}
+.leads button b{display:block;font-size:17px}.leads button span{color:var(--soft);font-size:14px}
+.leads button[aria-pressed=true]{border-color:var(--blue);background:var(--zone);box-shadow:inset 4px 0 0 var(--blue)}
+.leads button:focus-visible,input:focus-visible,.mk:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.route{border:1px solid var(--line);border-radius:10px;background:var(--zone);padding:22px;position:relative}
+.route ol{margin:12px 0 0;padding-left:22px}.route li{margin:8px 0}
+.route .where{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{display:inline-block;padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:var(--bg);font-size:14px;white-space:nowrap}
+.chip.r{border-color:var(--red);color:var(--red)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.card header{background:var(--zone);padding:16px 18px;border-bottom:1px solid var(--line)}
+.card header small{color:var(--soft);display:block;margin-top:4px}
+.card .b{padding:16px 18px;flex:1}.card dl{margin:0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:6px 10px;font-size:15px}
+.card dt{color:var(--soft)}.card dd{margin:0}
+.card .warn{margin-top:12px;padding:10px 12px;border-left:3px solid var(--red);background:var(--zone);font-size:15px}
+.zone{background:var(--zone)}
+.reader{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:24px;align-items:start}
+@media(max-width:860px){.reader{grid-template-columns:minmax(0,1fr)}}
+.doc{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:22px 22px 18px;box-shadow:0 1px 0 var(--line)}
+.doc .dh{text-align:center;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:6px}
+.doc .dh b{display:block;font-size:15px;letter-spacing:.04em;text-transform:uppercase}.doc .dh small{color:var(--soft)}
+.doc .row{display:grid;grid-template-columns:2.2em minmax(0,11em) minmax(0,1fr);gap:8px;align-items:baseline;padding:8px 0;border-bottom:1px dashed var(--line)}
+.doc .row .k{color:var(--soft);font-size:14px}.doc .row .v{font-weight:500}
+.mk{all:unset;cursor:pointer;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--red);color:var(--red);font:600 13px "IBM Plex Sans Condensed",sans-serif}
+.mk[aria-pressed=true]{background:var(--red);color:var(--bg)}
+.notes{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.notes li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);transition:border-color .15s}
+.notes li .n{font:600 16px "IBM Plex Sans Condensed",sans-serif;color:var(--red)}
+.notes li.on{border-color:var(--red);box-shadow:inset 4px 0 0 var(--red)}
+.notes li p{margin:0;font-size:15px}
+.safe{margin:6px 0 0;font-size:14px;color:var(--blue)}.safe b{font-weight:600}
+.paste{margin-top:28px;border:1px solid var(--line);border-radius:10px;padding:20px;background:var(--zone)}
+.paste textarea{display:block;width:100%;min-height:150px;margin:10px 0;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.paste textarea:focus-visible,.paste button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.paste .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.paste button{font:500 15px "IBM Plex Sans",sans-serif;padding:10px 16px;min-height:44px;border-radius:8px;border:1px solid var(--blue);background:var(--bg);color:var(--blue);cursor:pointer}
+.pout{display:grid;gap:8px;margin-top:14px}.pout .hit{padding:10px 12px;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:8px;background:var(--bg)}
+.pout .hit p{margin:4px 0 0;font-size:15px}.pout .hit .src{font:14px ui-monospace,Menlo,Consolas,monospace;color:var(--soft);overflow-wrap:anywhere}
+.search{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 16px}
+input[type=search]{font:16px "IBM Plex Sans",sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:min(100%,420px);min-height:44px}
+table{border-collapse:collapse;width:100%;background:var(--bg)}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--soft);font-weight:500}td:first-child{font-weight:600;white-space:nowrap}
+.empty{color:var(--soft);padding:14px 0}
+.traps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.trap{border-top:3px solid var(--red);padding:14px 2px 4px}.trap p{margin:6px 0 0;color:var(--soft)}
+.steps{max-width:760px}.steps .s{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.steps .n{font:600 28px "IBM Plex Sans Condensed",sans-serif;color:var(--blue)}
+.note{font-size:14px;color:var(--soft)}
+footer{border-top:1px solid var(--line)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft);font-weight:400}.stack td:empty{display:none}.doc .row{grid-template-columns:2.2em minmax(0,1fr)}.doc .row .v{grid-column:2}}
+@media(prefers-reduced-motion:no-preference){.route{animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+.sc{border:1px solid var(--line);border-radius:10px;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+.sc header{background:var(--zone);padding:16px 18px;border-bottom:1px solid var(--line)}.sc header p{margin:6px 0 0;color:var(--soft);font-size:15px}
+.sc .b{padding:16px 18px;flex:1}.sc h4{margin:14px 0 6px;font:600 15px "IBM Plex Sans",sans-serif;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}.sc h4:first-child{margin-top:0}
+.sc ol,.sc ul{margin:0;padding-left:20px}.sc li{margin:5px 0}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body><div role="note" style="background:light-dark(#fff4d6,#3a2e0c);color:light-dark(#5a3d00,#ffe3a1);border-bottom:2px solid light-dark(#e0a800,#b8860b);padding:10px max(5vw,16px);font:600 15px/1.4 'IBM Plex Sans',system-ui,sans-serif;text-align:center">Prototype. Not yet checked by local experts or a lawyer. Do not rely on it for publication.</div>
+<div class="strip"><div class="wrap">
+<span class="stamp">Before you quote · all countries</span>
+<h1>Machine translation is for reading. A person is for quoting.</h1>
+<p>AI tools and machine translation are fine for finding and reading a foreign record. Before you quote it, or write what it means for a real person, get a human translation of the few lines your story rests on. This page shows when, how, and where to find a translator.</p>
+<div class="countries" aria-label="Countries"><a href="index.html">Montenegro · prototype</a><a href="italy.html">Italy · prototype</a><a href="mexico.html">Mexico · prototype</a><a href="netherlands.html">Netherlands · draft</a><a href="start.html">Other countries: start here</a><a href="before-you-quote.html" class="on" aria-current="page">Before you quote</a><a href="records-requests.html">Records requests</a><a href="about.html">About and contact</a></div>
+</div></div>
+<nav class="nav" aria-label="Sections"><a href="#when">When is a machine enough?</a><a href="#steps">Step by step</a><a href="#means">What it proves</a><a href="#sworn">Sworn translators</a><a href="#roster">Translator list</a></nav>
+
+<section class="band" id="when"><div class="wrap">
+<h2>When is machine translation enough?</h2>
+<p style="max-width:65ch;margin:0 0 18px">Use it freely to find and sort. Stop and get a person when the words will appear in your story, or when one word decides what you say about someone.</p>
+<div class="cards">
+<article class="card"><header><h3>Machine translation is enough</h3><small>Reading for yourself</small></header><div class="b"><ul style="margin:0;padding-left:20px">
+<li>Searching a register and finding the right company or case.</li>
+<li>Skimming a long court ruling to see if it is about your person.</li>
+<li>Checking whether a document is relevant before you spend money on it.</li>
+<li>Getting the gist of a local news story.</li></ul></div></article>
+<article class="card"><header><h3>Get a human translation</h3><small>Anything that goes into print</small></header><div class="b"><ul style="margin:0;padding-left:20px">
+<li><b>A direct quote</b> from a record, a ruling or a letter.</li>
+<li><b>A legal term that decides the story.</b> In Mexico, an <em>apoderado</em> is someone with power of attorney, not an owner. In Italy, an <em>amministratore</em> is a director, not an “administrator”. In the Netherlands, a <em>bestuurder</em> is a director, not a “driver”. In Montenegro, a <em>rješenje</em> is a decision, not a “solution”.</li>
+<li><b>A serious claim about a person:</b> that they own something, were convicted, were sued or owe tax.</li>
+<li><b>Numbers and dates the story rests on.</b> In Mexico, “$” usually means pesos, not dollars.</li></ul>
+<p class="warn">Machine translation sounds sure even when it is wrong. It will not tell you that it guessed.</p></div></article>
+</div></div></section>
+
+<section class="band zone" id="steps"><div class="wrap">
+<h2>Step by step: from a machine draft to a quote you can print</h2>
+<div class="steps">
+<div class="s"><span class="n">1</span><div><b>Read the whole record with machine translation.</b> Use any tool you like. Write down the record's name, date and number, so you can find it again.</div></div>
+<div class="s"><span class="n">2</span><div><b>Mark only the lines your story needs.</b> Usually 3 to 10 lines: the name, the role, the decision, the amount. You do not need the whole document translated.</div></div>
+<div class="s"><span class="n">3</span><div><b>Check each legal word in the country glossary.</b> Every country page has one: <a href="index.html#glossary">Montenegro</a>, <a href="italy.html#glossary">Italy</a>, <a href="mexico.html#glossary">Mexico</a>, <a href="netherlands.html#glossary">the Netherlands</a>. If a word is not there, flag it for the translator.</div></div>
+<div class="s"><span class="n">4</span><div><b>Send those lines to a human translator.</b> Attach the full original, so they see the context. Ask for three things: the English text, a note on any word with no exact English match, and their price before they start. A short excerpt costs far less than a full document.</div></div>
+<div class="s"><span class="n">5</span><div><b>Write from the human translation.</b> Quote it, not the machine version. Tell readers the record was translated, for example: “according to the ruling, translated from Italian.”</div></div>
+</div></div></section>
+
+<section class="band" id="means"><div class="wrap" style="max-width:860px">
+<h2>What a human translation proves, and what it doesn't</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>It shows</th><th>It does NOT prove</th><th>What you can write</th></tr></thead><tbody>
+<tr><td style="white-space:normal;font-weight:400">What the document says, in English, read by a person who knows both languages and the legal words.</td><td>That the document is genuine, still current, or final. A ruling can be appealed; a register entry can be out of date. Translation does not check facts.</td><td>“According to a [court ruling / company record] from [date], translated from [language] for [your newsroom], …”</td></tr>
+</tbody></table></div>
+<p class="note" style="margin-top:12px">Still check the record itself: the country page tells you how. Accurate wording is a guide to precise reporting, not legal advice.</p>
+</div></section>
+
+<section class="band zone" id="sworn"><div class="wrap">
+<h2>Sworn translators: do you need one?</h2>
+<p style="max-width:68ch;margin:0 0 16px">A <b>sworn translator</b> is a translator registered with a court or a ministry. They can stamp a translation as official, a bit like a notary's seal in the U.S. Courts and government offices need that stamp. <b>A newsroom usually does not.</b> You need an accurate translation of a few lines, not a stamp. But the official lists are a good place to find someone who knows legal language.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Country</th><th>Local name</th><th>What it means in plain English</th><th>Where to look</th></tr></thead><tbody>
+<tr><td>Montenegro</td><td><em>sudski tumač</em></td><td style="white-space:normal;font-weight:400">“Court interpreter”: a translator appointed by the Ministry of Justice who can certify translations.</td><td><a href="https://data.gov.me/en/dataset/spisak-tumaca">Official list (open data)</a></td></tr>
+<tr><td>Italy</td><td><em>traduzione giurata</em> or <em>asseverata</em></td><td style="white-space:normal;font-weight:400">“Sworn translation”: the translator swears at a court office that the translation is true. There is no single national list of translators.</td><td>Local court lists of experts (<em>albo dei consulenti tecnici</em>); the <a href="https://e-justice.europa.eu/topics/find-legal-professional/legal-translators-interpreters_en">EU's search page for legal translators</a></td></tr>
+<tr><td>Mexico</td><td><em>perito traductor</em></td><td style="white-space:normal;font-weight:400">“Expert translator”: a translator authorized by a court. Each state's courts and the federal courts keep their own lists.</td><td><a href="https://www.poderjudicialcdmx.gob.mx/wp-content/uploads/peritos.pdf">Mexico City court list of experts (PDF)</a></td></tr>
+<tr><td>Netherlands</td><td><em>beëdigd vertaler</em></td><td style="white-space:normal;font-weight:400">“Sworn translator”: listed in the national register of sworn interpreters and translators (Rbtv).</td><td><a href="https://www.bureauwbtv.nl/opdrachtgevers-intermediairs/register-beedigde-tolken-vertalers">National register (Rbtv)</a></td></tr>
+</tbody></table></div>
+<p class="note" style="margin-top:12px">Malta: English is an official language, but many court rulings are only in Maltese. Use the EU search page above. Lists change: check the link before you rely on it.</p>
+</div></section>
+
+<section class="band" id="roster"><div class="wrap" style="max-width:900px">
+<h2>A short list of vetted translators, per country</h2>
+<p style="max-width:68ch;margin:0 0 14px">Coming during 2027. For each country we will list two or three translators who know legal and business records. Local partner newsrooms and organizations suggest the names, based on their own work with them.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Name</th><th>Languages</th><th>Good for</th><th>Rough price</th><th>Contact</th></tr></thead><tbody>
+<tr><td style="color:var(--soft);font-weight:400">Coming</td><td>e.g. Italian → English</td><td>Company records, court rulings</td><td>Their own quote, per page or per line</td><td>Email</td></tr>
+</tbody></table></div>
+<ul style="margin:14px 0 0;padding-left:20px;max-width:68ch">
+<li><b>Listed, not endorsed.</b> We list people our partners have worked with. We do not guarantee their work, and we take no fee.</li>
+<li><b>Listed only with consent.</b> Every translator agrees before their name appears.</li>
+<li><b>Ask for a quote first.</b> Prices vary by country, language and urgency.</li>
+</ul>
+<p style="margin-top:18px">Reporters told us they use AI to read records but need a person before quoting. If you know a translator who should be on this list, get in touch through the link below.</p>
+</div></section>
+<footer class="band zone" id="about"><div class="wrap" style="max-width:760px"><p>Built by <a href="https://www.bojanamitrovic.com">Bojana Mitrović</a>, researcher and journalist. Prototype, December 2026.</p><p><a href="about.html">About this guide and contact</a></p></div></footer>
+</body></html>

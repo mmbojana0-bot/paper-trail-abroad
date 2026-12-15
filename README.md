@@ -1,0 +1,31 @@
+# Paper Trail Abroad
+
+**Live site:** https://papertrail.bojanamitrovic.com
+
+Paper Trail Abroad helps reporters at small local U.S. newsrooms follow a money or company trail into another country's public records. You do not need a translator, a lawyer or a research team.
+
+The site walks you step by step: from the lead you have (a company name, a person, an address) to a real record in a foreign register. For each record it explains, in plain English, what the record means, what it does **not** prove, and what you can safely write.
+
+## What is in this repository
+
+The whole site is plain HTML files. There is no build step and nothing to install.
+
+| File | What it is |
+|---|---|
+| `index.html` | Home page and the main tool |
+| `start.html` | Other countries: where to start |
+| `italy.html`, `mexico.html`, `netherlands.html` | Country guides |
+| `records-requests.html` | How to request records from another country |
+| `before-you-quote.html` | What to check before you quote a record |
+| `about.html` | About the project and contact |
+
+To view it on your own computer, download the files and open `index.html` in a web browser.
+
+## License
+
+- **Written content** (guides, explanations, text): [Creative Commons Attribution 4.0 (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). You may reuse and adapt it, also commercially, if you credit "Paper Trail Abroad, Bojana Mitrović" and link to the site. Full text: [`LICENSE-CONTENT`](LICENSE-CONTENT).
+- **Code** (HTML structure, styles, scripts): [MIT License](LICENSE).
+
+## Author
+
+Bojana Mitrović — https://www.bojanamitrovic.com
