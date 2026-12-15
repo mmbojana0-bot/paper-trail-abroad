@@ -21,6 +21,10 @@ The whole site is plain HTML files. There is no build step and nothing to instal
 
 To view it on your own computer, download the files and open `index.html` in a web browser.
 
+## Corrections and requests
+
+Found an error, a broken link, or want a new country? Use the form at the bottom of the [About and contact page](https://papertrail.bojanamitrovic.com/about.html#form). No account is needed. If you use GitHub, you can also open an issue in this repository.
+
 ## License
 
 - **Written content** (guides, explanations, text): [Creative Commons Attribution 4.0 (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). You may reuse and adapt it, also commercially, if you credit "Paper Trail Abroad, Bojana Mitrović" and link to the site. Full text: [`LICENSE-CONTENT`](LICENSE-CONTENT).

@@ -90,7 +90,7 @@ footer{border-top:1px solid var(--line)}
 <p>You have a lead: a company with a foreign owner, a contract with a firm overseas, a name with an address in another country. Paper Trail Abroad helps you find the public record in that country, read it in plain English, and write about it accurately.</p>
 <div class="countries" aria-label="Countries"><a href="index.html">Montenegro · prototype</a><a href="italy.html">Italy · prototype</a><a href="mexico.html">Mexico · prototype</a><a href="netherlands.html">Netherlands · draft</a><a href="start.html">Other countries: start here</a><a href="before-you-quote.html">Before you quote</a><a href="records-requests.html">Records requests</a><a href="about.html" class="on" aria-current="page">About and contact</a></div>
 </div></div>
-<nav class="nav" aria-label="Sections"><a href="#who">Who it is for</a><a href="#how">How to use it</a><a href="#not">What it is not</a><a href="#maker">Who made it</a><a href="#contact">Contact</a></nav>
+<nav class="nav" aria-label="Sections"><a href="#who">Who it is for</a><a href="#how">How to use it</a><a href="#not">What it is not</a><a href="#maker">Who made it</a><a href="#contact">Contact</a><a href="#form">Send a correction</a></nav>
 
 <section class="band" id="who"><div class="wrap" style="max-width:760px">
 <h2>Who it is for</h2>
@@ -137,6 +137,29 @@ footer{border-top:1px solid var(--line)}
 <li style="margin:6px 0"><b>Test a page.</b> Try it on a real lead and tell us where you got stuck.</li>
 <li style="margin:6px 0"><b>Help as a local expert or translator.</b> We list people only with their consent.</li>
 </ul>
+<div class="paste" id="form" style="margin-top:18px">
+<h3>Send a correction or a request</h3>
+<p style="margin:8px 0 0">You do not need an account. Fill in the boxes and press the button. Your own email program opens with the message ready. Nothing is sent until you press Send there.</p>
+<form id="fix" style="display:grid;gap:12px;margin-top:14px">
+<label><b>Which page?</b><br><select name="page" style="font:16px 'IBM Plex Sans',sans-serif;padding:10px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:min(100%,420px)">
+<option>Montenegro</option><option>Italy</option><option>Mexico</option><option>Netherlands</option><option>Other countries: start here</option><option>Before you quote</option><option>Records requests</option><option>About and contact</option><option>Not about one page</option></select></label>
+<label><b>What is it about?</b><br><select name="kind" style="font:16px 'IBM Plex Sans',sans-serif;padding:10px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:min(100%,420px)">
+<option>Something is wrong on the page</option><option>A link does not work</option><option>I want a new country</option><option>I tested a page and got stuck</option><option>I can help as a local expert or translator</option><option>Something else</option></select></label>
+<label><b>What should we know?</b> <span style="color:var(--soft)">(required)</span><br><textarea name="what" required placeholder="Example: Step 2 says the search is free. It now costs 3 euros." style="min-height:120px;font:15px/1.5 'IBM Plex Sans',sans-serif"></textarea></label>
+<label><b>Where did you see it?</b> <span style="color:var(--soft)">(optional: a link to the official website or record)</span><br><input name="src" type="url" placeholder="https://" style="font:16px 'IBM Plex Sans',sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;min-height:44px"></label>
+<label><b>Your name and newsroom</b> <span style="color:var(--soft)">(optional, so we can thank you or ask a question)</span><br><input name="who" type="text" style="font:16px 'IBM Plex Sans',sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;min-height:44px"></label>
+<div class="bar"><button type="submit">Open it in my email</button><button type="button" id="fixcopy">Copy the message instead</button><span id="fixmsg" role="status" style="color:var(--soft);font-size:14px"></span></div>
+</form>
+<p class="note" style="margin:12px 0 0">No email program on this computer? Press "Copy the message instead" and paste it into any email to <b>kontakt@bojanamitrovic.com</b>. If you use GitHub (a free website where people share and fix code), you can also <a href="https://github.com/mmbojana0-bot/paper-trail-abroad/issues/new">open an issue there</a>.</p>
+</div>
+<script>
+(()=>{const f=document.getElementById('fix'),m=document.getElementById('fixmsg');
+const txt=()=>{const d=new FormData(f);return 'Page: '+d.get('page')+'\nAbout: '+d.get('kind')+'\n\nWhat we should know:\n'+d.get('what')+'\n\nWhere I saw it: '+(d.get('src')||'(not given)')+'\nName and newsroom: '+(d.get('who')||'(not given)')};
+f.addEventListener('submit',e=>{e.preventDefault();if(!f.reportValidity())return;const d=new FormData(f);
+location.href='mailto:kontakt@bojanamitrovic.com?subject='+encodeURIComponent('Paper Trail Abroad: '+d.get('kind')+' ('+d.get('page')+')')+'&body='+encodeURIComponent(txt());
+m.textContent='Your email program should open now. If nothing happens, use "Copy the message instead".'});
+document.getElementById('fixcopy').addEventListener('click',async()=>{if(!f.reportValidity())return;try{await navigator.clipboard.writeText(txt());m.textContent='Copied. Paste it into an email to kontakt@bojanamitrovic.com.'}catch(e){m.textContent='Copy did not work. Please select the text and copy it by hand.'}});})();
+</script>
 <div class="paste" style="margin-top:18px"><b>Protect your sources.</b> Email is not a safe channel for secrets. Do not send names of confidential sources or unpublished documents. Ask about the record, not the person behind your story.</div>
 </div></section>
 
