@@ -14,9 +14,9 @@ The whole site is plain HTML files. There is no build step and nothing to instal
 
 | File | What it is |
 |---|---|
-| `index.html` | Home page and the main tool |
+| `index.html` | Home page: what the guide is, how to use it, choose a country |
+| `montenegro.html`, `italy.html`, `mexico.html`, `netherlands.html` | Country guides |
 | `start.html` | Other countries: where to start |
-| `italy.html`, `mexico.html`, `netherlands.html` | Country guides |
 | `records-requests.html` | How to request records from another country |
 | `before-you-quote.html` | What to check before you quote a record |
 | `about.html` | About the project and contact |
