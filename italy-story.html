@@ -230,6 +230,7 @@ document.getElementById('deck').addEventListener('click',e=>{
   if(!document.body.classList.contains('story')||e.target.closest('a,button'))return;
   if(window.getSelection&&String(window.getSelection()).length)return;
   (e.clientX<window.innerWidth*0.33)?show(i-1):show(i+1)});
+window.addEventListener('hashchange',()=>{const k=S.findIndex(s=>'#'+s.id===location.hash);if(k>=0&&k!==i)show(k,false)});
 story();
 })();
 </script>
