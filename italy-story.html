@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Italy in 9 steps: from an Iowa deed to a Milan trust company | Paper Trail Abroad</title>
+<meta name="description" content="A short, step-by-step walk through one Italy case: how a U.S. reporter goes from a county deed to an Italian company record, and what that record does and does not prove.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#16233b;--ink:#0e1420;--red:#ff6b5e;--yellow:#ffd23f;--paper:#fbfaf6;--sky:#cfe0ff;--mint:#c9f0dc}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{font:18px/1.5 "IBM Plex Sans",system-ui,sans-serif;background:var(--navy);color:#fff}
+.big,h1,h2{font-family:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;font-weight:700;line-height:.95;margin:0;text-wrap:balance;text-transform:uppercase;letter-spacing:-.01em}
+h1{font-size:clamp(44px,11vw,84px)}
+h2{font-size:clamp(34px,8vw,60px)}
+.big{font-size:clamp(84px,24vw,180px);line-height:.85;margin:6px 0 8px}
+.kick{font:600 15px "IBM Plex Sans Condensed",sans-serif;text-transform:uppercase;letter-spacing:.08em;opacity:.8;margin:0 0 14px}
+p{margin:12px 0 0;max-width:34ch}
+.sample{display:inline-block;margin-top:18px;padding:4px 10px;border:2px solid currentColor;border-radius:4px;font:600 14px "IBM Plex Sans Condensed",sans-serif;transform:rotate(-2deg)}
+
+/* Story frame */
+.top{position:fixed;inset:0 0 auto;z-index:10;padding:12px max(4vw,14px) 0;max-width:620px;margin:0 auto}
+.bars{display:flex;gap:4px}
+.bars i{flex:1;height:4px;border-radius:2px;background:currentColor;opacity:.25}
+.bars i.done{opacity:1}
+.bar2{display:flex;align-items:center;gap:8px;margin-top:10px;font:600 14px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.bar2 .lab{margin-right:auto}
+.bar2 a,.bar2 button{all:unset;cursor:pointer;display:grid;place-items:center;min-width:44px;height:44px;padding:0 12px;border-radius:22px;background:rgba(255,255,255,.18);font:600 14px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.04em}
+.bar2 a:focus-visible,.bar2 button:focus-visible,.nav button:focus-visible,.slide a:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+
+.slide{min-height:100vh;min-height:100dvh;padding:112px max(6vw,20px) 110px;display:flex;flex-direction:column;justify-content:center}
+.slide>.in{max-width:560px;width:100%;margin:0 auto}
+.c-navy{background:var(--navy);color:#fff}
+.c-red{background:var(--red);color:var(--ink)}
+.c-yellow{background:var(--yellow);color:var(--ink)}
+.c-paper{background:var(--paper);color:var(--ink)}
+.c-sky{background:var(--sky);color:var(--ink)}
+.c-mint{background:var(--mint);color:var(--ink)}
+
+/* The three-line verdict card: shows / does not prove / you can write */
+.ticket{margin-top:22px;background:#fff;color:var(--ink);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);overflow:hidden;max-width:520px}
+.ticket div{padding:12px 16px;border-top:2px dashed #d9dfeb}
+.ticket div:first-child{border-top:0}
+.ticket b{display:block;font:700 13px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
+.ticket .y b{color:#1a7f4b}.ticket .n b{color:#c8342a}.ticket .w b{color:#1f3a8a}
+.ticket .w{background:#f1f4fa}
+.ticket span{font-size:16px;line-height:1.4;display:block}
+
+.field{display:inline-block;margin-top:8px;padding:6px 12px;border-radius:6px;background:rgba(0,0,0,.08);font:500 16px ui-monospace,Menlo,Consolas,monospace}
+.term{border-bottom:2px dotted currentColor}
+.cta{display:inline-block;margin:18px 10px 0 0;padding:14px 20px;border-radius:10px;background:var(--ink);color:#fff;text-decoration:none;font:700 17px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.cta.alt{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.c-navy .cta{background:var(--red);color:var(--ink)}
+.note{font-size:15px;opacity:.85}
+ol.sum{margin:16px 0 0;padding-left:22px;max-width:40ch}ol.sum li{margin:6px 0}
+
+.nav{position:fixed;inset:auto 0 0;z-index:10;display:flex;justify-content:center;gap:10px;padding:12px 12px max(14px,env(safe-area-inset-bottom))}
+.nav button{all:unset;cursor:pointer;min-height:48px;padding:0 22px;border-radius:24px;background:rgba(14,20,32,.88);color:#fff;font:700 16px "IBM Plex Sans Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;display:grid;place-items:center}
+.nav button[disabled]{opacity:.35;cursor:default}
+.hint{position:fixed;left:0;right:0;bottom:74px;text-align:center;font-size:14px;opacity:.7;z-index:9;pointer-events:none}
+
+/* Story mode (JS on): one slide at a time */
+.story .slide{display:none;position:fixed;inset:0;overflow-y:auto}
+.story .slide.on{display:flex}
+@media(prefers-reduced-motion:no-preference){.story .slide.on>.in{animation:up .35s ease}.story .slide.on .big{animation:pop .45s ease}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}@keyframes pop{from{opacity:0;transform:scale(.92)}}}
+/* All-on-one-page mode */
+.flat .top,.flat .nav,.flat .hint{display:none}
+.flat .slide{min-height:auto;padding:64px max(6vw,20px)}
+.flatbar{display:none}
+.flat .flatbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:12px max(6vw,20px);background:var(--ink);color:#fff;position:sticky;top:0;z-index:5}
+.flatbar a,.flatbar button{all:unset;cursor:pointer;color:#fff;font:600 15px "IBM Plex Sans Condensed",sans-serif;text-transform:uppercase;letter-spacing:.05em;padding:8px 0}
+@media print{.top,.nav,.hint,.flatbar{display:none!important}.slide{display:flex!important;position:static!important;min-height:auto;padding:24px 0;break-inside:avoid}}
+.proto{position:fixed;left:0;right:0;top:0;z-index:11;height:0}
+</style></head>
+<body>
+<div class="flatbar"><a href="italy.html">← Full Italy guide</a><button type="button" id="toStory">Back to step-by-step view</button></div>
+<div class="top" id="top" hidden>
+  <div class="bars" id="bars" aria-hidden="true"></div>
+  <div class="bar2"><span class="lab" id="lab">Italy · step 1 of 9</span>
+    <button type="button" id="toFlat" title="Show every step on one page">All on one page</button>
+    <a href="italy.html" aria-label="Close and open the full Italy guide">✕</a></div>
+</div>
+
+<main id="deck">
+
+<section class="slide c-navy" id="start" data-label="Start"><div class="in">
+<p class="kick">Paper Trail Abroad · Italy</p>
+<h1>Your lead ends in Italy</h1>
+<p>An Iowa farm. An owner in Milan. You don't read Italian and you have one afternoon.</p>
+<p>Here is the route, one step per screen. Each screen tells you what the record shows, what it does not prove, and what you can safely write.</p>
+<span class="sample">Sample case: invented company and people</span>
+<p class="note" style="margin-top:22px">Prototype. Not yet checked by local experts or a lawyer.</p>
+</div></section>
+
+<section class="slide c-yellow" id="lead" data-label="Your lead"><div class="in">
+<p class="kick">Step 1 · Your lead</p>
+<h2>It starts with a county deed</h2>
+<p>An Iowa county deed shows farmland bought by “Midwest Grain Holdings LLC”.</p>
+<p>A state filing lists its parent: “Lago Verde Agricola S.r.l., Milano”.</p>
+<p><b>S.r.l.</b> is an Italian company type. It is the closest thing to a U.S. LLC.</p>
+</div></section>
+
+<section class="slide c-paper" id="record" data-label="The record"><div class="in">
+<p class="kick">Step 2 · Find the record</p>
+<h2>Pull the company extract</h2>
+<p>Italy's business register is run by the Chambers of Commerce, public offices that keep company records. Its website is <a href="https://www.registroimprese.it">registroimprese.it</a>.</p>
+<p>The page you want is a <span class="term">visura</span>: a company extract, like a state LLC filing. It costs a few euros.</p>
+<div class="ticket">
+<div class="y"><b>It shows</b><span>Name, tax code, start date, status, money put in, members and directors.</span></div>
+<div class="n"><b>It does not prove</b><span>Who really owns or controls the company.</span></div>
+<div class="w"><b>You can write</b><span>Cite “Milan Chamber of Commerce records”.</span></div>
+</div>
+</div></section>
+
+<section class="slide c-red" id="age" data-label="Age"><div class="in">
+<p class="kick">Step 3 · Read the date</p>
+<div class="big">2018</div>
+<p>The company was set up on 12/03/2018. Italy writes dates day/month/year: that is 12 March 2018, not December 3.</p>
+<span class="field">Data atto di costituzione · 12/03/2018</span>
+<div class="ticket">
+<div class="y"><b>It shows</b><span>When the company was created.</span></div>
+<div class="n"><b>It does not prove</b><span>That it was set up for this purchase. A firm set up shortly before a purchase is only worth a question.</span></div>
+<div class="w"><b>You can write</b><span>“incorporated in March 2018”</span></div>
+</div>
+</div></section>
+
+<section class="slide c-sky" id="capital" data-label="Money in"><div class="in">
+<p class="kick">Step 4 · Read the money</p>
+<div class="big">€10,000</div>
+<p>This is the share capital: the money the owners put in at the start.</p>
+<p>Careful: Italy uses a dot for thousands and a comma for decimals. “10.000,00 €” is ten thousand euros.</p>
+<span class="field">Capitale sociale · 10.000,00 €</span>
+<div class="ticket">
+<div class="y"><b>It shows</b><span>How much money the owners committed on paper.</span></div>
+<div class="n"><b>It does not prove</b><span>How much the company is worth today.</span></div>
+<div class="w"><b>You can write</b><span>“with €10,000 in share capital”</span></div>
+</div>
+</div></section>
+
+<section class="slide c-navy" id="owner" data-label="The owner"><div class="in">
+<p class="kick">Step 5 · Who holds the shares</p>
+<div class="big">100%</div>
+<p>The only member is “Fiduciaria Nord S.p.A.”</p>
+<p>A <span class="term">fiduciaria</span> is a trust company. It holds the shares for a client it does not name. <b>The public record ends here.</b></p>
+<span class="field" style="background:rgba(255,255,255,.12)">Soci · Fiduciaria Nord S.p.A. · quota 100%</span>
+<div class="ticket">
+<div class="y"><b>It shows</b><span>A trust company holds all the shares.</span></div>
+<div class="n"><b>It does not prove</b><span>Who the real owner is. Never name a client you cannot prove.</span></div>
+<div class="w"><b>You can write</b><span>“wholly held through a trust company, Fiduciaria Nord”</span></div>
+</div>
+</div></section>
+
+<section class="slide c-yellow" id="director" data-label="The director"><div class="in">
+<p class="kick">Step 6 · Who runs it</p>
+<h2>Director is not owner</h2>
+<p>The sole director is Mario Rossi. A paid person search shows he directs a dozen firms, all at one accountant's address in Milan.</p>
+<p>He is a professional director. Report the role, not ownership.</p>
+<span class="field">Amministratore unico · Mario Rossi</span>
+<div class="ticket">
+<div class="y"><b>It shows</b><span>Who is named to run the company.</span></div>
+<div class="n"><b>It does not prove</b><span>That he owns it or profits from it. Machine translation says “administrator”. It means director.</span></div>
+<div class="w"><b>You can write</b><span>“its sole director, Mario Rossi”. Not “its owner”.</span></div>
+</div>
+</div></section>
+
+<section class="slide c-mint" id="money" data-label="Follow the money"><div class="in">
+<p class="kick">Step 7 · Follow the money</p>
+<h2>The trail goes on to Luxembourg</h2>
+<p>The company file has the last financial statement. A note mentions a loan from a parent company in Luxembourg.</p>
+<p>That is your next register to check. One country rarely tells the whole story.</p>
+</div></section>
+
+<section class="slide c-paper" id="write" data-label="What you can write"><div class="in">
+<p class="kick">Step 8 · What you can write</p>
+<h2>Say what the records prove, and stop there</h2>
+<ol class="sum">
+<li>Lago Verde Agricola S.r.l., a company registered in Milan,</li>
+<li>incorporated in March 2018, with €10,000 in share capital,</li>
+<li>is wholly held through a trust company, Fiduciaria Nord.</li>
+<li>Its sole director is Mario Rossi.</li>
+</ol>
+<p>Then ask the company for comment through its <b>PEC</b>: the certified email address on the extract. It is the company's legal address for formal messages. Keep the delivery receipt.</p>
+</div></section>
+
+<section class="slide c-navy" id="next" data-label="Next"><div class="in">
+<p class="kick">You're done with the case</p>
+<h2>Now try it on your own lead</h2>
+<p>The full Italy guide has every route: companies, property, contracts and court cases. It also explains each line of a real extract and lets you paste your own.</p>
+<a class="cta" href="italy.html">Open the full Italy guide →</a>
+<a class="cta alt" href="before-you-quote.html">Before you quote</a>
+<p class="note" style="margin-top:22px">Sample case: the company and people are invented to show the method. Prototype, December 2026. Always confirm in the official record before you publish.</p>
+</div></section>
+
+</main>
+<div class="hint" id="hint" hidden>Tap the right side for next, the left side to go back. Or use the arrow keys.</div>
+<div class="nav" id="nav" hidden><button type="button" id="prev">← Back</button><button type="button" id="next-b">Next →</button></div>
+
+<script>
+(function(){
+const S=[...document.querySelectorAll('.slide')],bars=document.getElementById('bars'),lab=document.getElementById('lab');
+const top=document.getElementById('top'),nav=document.getElementById('nav'),hint=document.getElementById('hint');
+const prev=document.getElementById('prev'),nextB=document.getElementById('next-b');
+S.forEach(()=>bars.appendChild(document.createElement('i')));
+let i=Math.max(0,S.findIndex(s=>'#'+s.id===location.hash));
+function ink(s){return getComputedStyle(s).color}
+function show(n,push){
+  i=Math.max(0,Math.min(S.length-1,n));
+  S.forEach((s,k)=>s.classList.toggle('on',k===i));
+  [...bars.children].forEach((b,k)=>b.classList.toggle('done',k<=i));
+  top.style.color=nav.style.color=ink(S[i]);
+  lab.textContent='Italy · '+(i===0?'start':i===S.length-1?'next steps':'step '+i+' of '+(S.length-2));
+  prev.disabled=i===0;nextB.textContent=i===S.length-1?'Full guide →':'Next →';
+  if(push!==false)history.replaceState(null,'','#'+S[i].id);
+  S[i].scrollTop=0;
+  if(i>0)hint.hidden=true;
+}
+function story(){document.body.classList.add('story');document.body.classList.remove('flat');top.hidden=nav.hidden=false;hint.hidden=i>0;show(i)}
+function flat(){document.body.classList.remove('story');document.body.classList.add('flat');S.forEach(s=>s.classList.remove('on'));top.hidden=nav.hidden=hint.hidden=true;S[i].scrollIntoView()}
+prev.onclick=()=>show(i-1);
+nextB.onclick=()=>{if(i===S.length-1)location.href='italy.html';else show(i+1)};
+document.getElementById('toFlat').onclick=flat;
+document.getElementById('toStory').onclick=story;
+document.addEventListener('keydown',e=>{if(!document.body.classList.contains('story'))return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'){show(i+1);e.preventDefault()}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){show(i-1);e.preventDefault()}
+  else if(e.key==='Escape'){location.href='italy.html'}});
+document.getElementById('deck').addEventListener('click',e=>{
+  if(!document.body.classList.contains('story')||e.target.closest('a,button'))return;
+  if(window.getSelection&&String(window.getSelection()).length)return;
+  (e.clientX<window.innerWidth*0.33)?show(i-1):show(i+1)});
+story();
+})();
+</script>
+<script data-goatcounter="https://papertrail-bm.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
