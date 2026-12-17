@@ -114,6 +114,8 @@ footer{border-top:1px solid var(--line)}
 .glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:8px 20px;margin:0 0 26px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;font-size:15px;line-height:1.45}
 .glance b{display:block;font:600 14px "IBM Plex Sans Condensed",sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--blue);margin-bottom:2px}
 .glance a{grid-column:1/-1;font-size:15px;font-weight:500}
+@media(min-width:760px){.glance{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.checked{margin:10px 0 0;font-size:14px;opacity:.8}
 @media(max-width:600px){.strip{padding-top:18px;padding-bottom:20px}}
 </style><script>
 function ptaOpen(){const h=location.hash&&document.getElementById(location.hash.slice(1));if(!h)return;const d=h.closest('details')||h.querySelector('details');if(d){d.open=true;h.scrollIntoView()}}
@@ -125,6 +127,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
 <div class="strip"><div class="wrap">
 <h1>The Netherlands</h1>
 <p>Your lead points to the Netherlands. Often the Dutch company is just a layer: a holding firm that owns another firm. Start with what you have. We show you how to peel each layer.</p>
+<p class="checked">Last checked: <time datetime="2026-12-17">17 December 2026</time>, by the author. Not yet checked by a local expert.</p>
 </div></div>
 
 
