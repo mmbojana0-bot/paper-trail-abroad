@@ -122,12 +122,17 @@ footer{border-top:1px solid var(--line)}
 .trail span:last-child{text-align:right}
 .trail i{height:2px;background:repeating-linear-gradient(90deg,var(--red) 0 5px,transparent 5px 9px);position:relative}
 .trail i::after{content:"";position:absolute;right:-2px;top:-4px;border:5px solid transparent;border-left-color:var(--red)}
-.pick a{border-top:4px solid var(--blue)}.pick .other{border-top-color:var(--line)}.strip h1{font-size:clamp(40px,6vw,64px)}.strip p{font-size:19px}
+.pick a{border-top:4px solid var(--blue)}
+.teaser{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 22px;align-items:center;padding:20px 22px;border:2px solid var(--red);border-radius:10px;max-width:900px}
+.teaser .tk{grid-row:1/span 2;font:600 13px "IBM Plex Sans Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--red);border:2px solid var(--red);border-radius:4px;padding:3px 8px;transform:rotate(-3deg);max-width:9em;text-align:center}
+.teaser p{margin:0;font-size:18px}.teaser a{font-weight:600}
+@media(max-width:600px){.teaser{grid-template-columns:minmax(0,1fr)}.teaser .tk{grid-row:auto;justify-self:start}}.pick .other{border-top-color:var(--line)}.strip h1{font-size:clamp(40px,6vw,64px)}.strip p{font-size:19px}
 </style></head>
 <body><div role="note" style="background:light-dark(#fff4d6,#3a2e0c);color:light-dark(#5a3d00,#ffe3a1);border-bottom:2px solid light-dark(#e0a800,#b8860b);padding:5px max(5vw,16px);font:500 13px/1.4 'IBM Plex Sans',system-ui,sans-serif;text-align:center">Prototype. Not yet checked by local experts or a lawyer. Do not rely on it for publication.</div>
 <header class="site"><a class="home" href="index.html">Paper Trail Abroad</a><nav aria-label="Site"><a href="index.html#countries">Countries</a><a href="before-you-quote.html">Before you quote</a><a href="records-requests.html">Records requests</a><a href="about.html">About and contact</a></nav></header>
 <div class="strip"><div class="wrap hero">
-<div><h1>A free guide for reporters whose story leads abroad</h1>
+<div><span class="stamp">Free · no sign-up</span>
+<h1>A free guide for reporters whose story leads abroad</h1>
 <p>Your story leads to another country. We help you find the public record there, read it in plain English, and write about it accurately.</p>
 <a class="hero-go" href="#countries">Where does your lead go? ↓</a></div>
 <figure class="rec" aria-label="Example: one line of an Italian company record, explained">
@@ -145,6 +150,12 @@ footer{border-top:1px solid var(--line)}
 <h2>Where does your lead go?</h2>
 <div class="pick"><a href="montenegro.html"><h3>Montenegro</h3><p class="trail" aria-label="Worked example: from a U.S. filing to a coastal hotel"><span>a U.S. filing</span><i aria-hidden="true"></i><span>a coastal hotel</span></p><span class="go">Open the Montenegro guide →</span></a><a href="italy.html"><h3>Italy</h3><p class="trail" aria-label="Worked example: from an Iowa deed to a Milan trust company"><span>an Iowa deed</span><i aria-hidden="true"></i><span>a Milan trust company</span></p><span class="go">Open the Italy guide →</span></a><a href="mexico.html"><h3>Mexico</h3><p class="trail" aria-label="Worked example: from an Iowa meat plant to a Monterrey recruiter"><span>an Iowa meat plant</span><i aria-hidden="true"></i><span>a Monterrey recruiter</span></p><span class="go">Open the Mexico guide →</span></a><a href="netherlands.html"><h3>Netherlands</h3><p class="trail" aria-label="Worked example: from a Texas ranch to two Dutch holdings"><span>a Texas ranch</span><i aria-hidden="true"></i><span>two Dutch holdings</span></p><span class="go">Open the Netherlands guide →</span></a><a href="start.html" class="other"><h3>Your lead goes somewhere else?</h3><p>Malta, Canada, United Kingdom, China, Russia, offshore and Cyprus: where to start, what to watch for, and tools that already help.</p><span class="go">Other countries: start here →</span></a></div>
 </div></section>
+
+<section class="band" id="trap" style="padding-top:0"><div class="wrap"><div class="teaser">
+<span class="tk">Why read it line by line</span>
+<p><b>One wrong word changes the story.</b> In an Italian company record, <i lang="it">amministratore</i> means <b>director</b>, not “administrator”. Machine translation gets this wrong.</p>
+<a href="before-you-quote.html">Before you quote: when machine translation is enough →</a>
+</div></div></section>
 
 <section class="band zone" id="how"><div class="wrap">
 <h2>How it works</h2>
