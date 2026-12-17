@@ -109,6 +109,12 @@ footer{border-top:1px solid var(--line)}
 .fold details[open] summary::after{content:"–"}
 .fold summary:hover h2{color:var(--blue)}.fold summary:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
 .fold .fb{padding:0 0 32px}
+.strip{padding:26px max(5vw,16px) 28px}.strip h1{font-size:clamp(34px,5vw,48px)}.strip p{font-size:18px;margin-top:6px}
+#finder{padding-top:26px}
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:8px 20px;margin:0 0 26px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;font-size:15px;line-height:1.45}
+.glance b{display:block;font:600 14px "IBM Plex Sans Condensed",sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--blue);margin-bottom:2px}
+.glance a{grid-column:1/-1;font-size:15px;font-weight:500}
+@media(max-width:600px){.strip{padding:18px 16px 20px}}
 </style><script>
 function ptaOpen(){const h=location.hash&&document.getElementById(location.hash.slice(1));if(!h)return;const d=h.closest('details')||h.querySelector('details');if(d){d.open=true;h.scrollIntoView()}}
 addEventListener('hashchange',ptaOpen);addEventListener('DOMContentLoaded',ptaOpen);
@@ -117,13 +123,18 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
 
 <header class="site"><a class="home" href="index.html">Paper Trail Abroad</a><nav aria-label="Site"><a href="index.html#countries" aria-current="page">Countries</a><a href="before-you-quote.html">Before you quote</a><a href="records-requests.html">Records requests</a><a href="about.html">About and contact</a></nav></header>
 <div class="strip"><div class="wrap">
-<span class="stamp">Prototype · Italy</span>
-<h1>Paper Trail Abroad: Italy</h1>
+<h1>Italy</h1>
 <p>Your lead points to Italy. Start with what you have. We show you which record to pull and how to read it.</p>
 </div></div>
 
 
 <section class="band" id="finder"><div class="wrap">
+<div class="glance" aria-label="Italy at a glance">
+<div><b>Free</b>Company search, public contracts, Supreme Court rulings, and officials' pay and assets.</div>
+<div><b>Costs money or needs an Italian ID</b>Company extracts (a few euros). Property records and lower-court civil rulings need an Italian digital ID: a login that usually only people with Italian documents can get.</div>
+<div><b>Hidden</b>Who really owns a company held by a trust company (fiduciaria). Private people's names in court rulings.</div>
+<a href="#access">Details: what you can and can't get →</a>
+</div>
 <h2>What do you have?</h2>
 <p class="note" style="margin:0 0 16px">Pick one. Your route appears next to it.</p>
 <div class="finder"><div class="leads" id="leads" role="group" aria-label="Your lead"></div><div id="route" aria-live="polite"></div></div>
