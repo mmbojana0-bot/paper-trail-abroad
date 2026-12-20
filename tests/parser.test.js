@@ -1,0 +1,60 @@
+// Tests for the "Paste a record" parser. Run from the repository folder:  node --test
+// No install needed (Node 18 or newer). The pasted texts in tests/fixtures are invented.
+"use strict";
+const test=require("node:test"),assert=require("node:assert/strict");
+const fs=require("fs"),path=require("path"),vm=require("vm");
+const ROOT=path.join(__dirname,"..");
+const read=f=>fs.readFileSync(path.join(ROOT,f),"utf8");
+
+// Load a country page's own data the way the browser does: run parser.js, country.js and the
+// page's inline data script, but catch the PTA.country(...) call instead of drawing the page.
+function page(name){
+ const noop=()=>{};
+ const ctx={document:{addEventListener:noop},addEventListener:noop,location:{hash:""}};
+ ctx.window=ctx;ctx.globalThis=ctx;vm.createContext(ctx);
+ vm.runInContext(read("assets/parser.js"),ctx);vm.runInContext(read("assets/country.js"),ctx);
+ let cfg;ctx.PTA.country=c=>{cfg=c};
+ const html=read(name+".html");
+ const m=html.match(/<script>\{\n([\s\S]*?PTA\.country\([\s\S]*?)\}<\/script>/);
+ assert.ok(m,name+": inline data script not found");
+ vm.runInContext("{"+m[1]+"}",ctx);
+ const P=ctx.PTA.fields(cfg);
+ return {cfg,P,run:t=>{const r=ctx.PTA.parseText(t,P,{sub:cfg.sub,prim:cfg.prim});const o={};for(const x of r.out)o[P[x.i].name]=x.v;return {fields:o,count:r.out.length,total:r.total}}};
+}
+const fx=f=>fs.readFileSync(path.join(__dirname,"fixtures",f),"utf8");
+
+const P=require("../assets/parser.js");
+test("norm: Cyrillic, accents, đ and spaces",()=>{
+ assert.equal(P.norm("МАТИЧНИ  БРОЈ"),"maticni broj");
+ assert.equal(P.norm("Đukić"),"djukic");
+ assert.equal(P.norm("  Attività’"),"attivita'");
+});
+test("empty paste finds nothing",()=>{
+ const r=page("montenegro").run("   \n\n");assert.equal(r.total,0);assert.equal(r.count,0);
+});
+
+const CASES={
+ montenegro:[
+  ["SAMPLE",{"Naziv":"ЈАДРАН КОСТ ХОЛДИНГ Д.О.О.","Matični broj":"03000000","Izvršni direktor":"Petar Petrović","Sjedište":"Budva, Mediteranska bb"}],
+  ["montenegro-irms-pdf.txt",{"Naziv":"JADRAN KOST HOLDING D.O.O.","Matični broj":"5-0000000/001","PIB":"03000000","Status":"Aktivan","Osnivač":"Marko Marković; Ana Anić","Ovlašćeno lice":"Petar Petrović","Sjedište":"Budva, Mediteranska bb","Posljednja promjena":"02.03.2023."}],
+  ["montenegro-crps-cyrillic.txt",{"Naziv":"ЈАДРАН КОСТ ХОЛДИНГ Д.О.О.","Matični broj":"03000000","Status":"Активан","Izvršni direktor":"Петар Петровић"}]],
+ italy:[
+  ["SAMPLE",{"Codice fiscale":"00000000000","Numero REA":"MI - 0000000","Amministratore unico":"ROSSI MARIO"}],
+  ["italy-visura-pdf.txt",{"Denominazione":"LAGO VERDE AGRICOLA S.R.L.","Codice fiscale":"00000000000","Numero REA":"MI - 0000000","Data atto di costituzione":"12/03/2018","Stato attività":"attiva","Capitale sociale":"10.000,00","Amministratore unico":"ROSSI MARIO"}]],
+ mexico:[
+  ["SAMPLE",{"Folio Mercantil Electrónico":"N-2019012345","RFC":"CBA190515XX0"}],
+  ["mexico-siger-boleta.txt",{"Folio Mercantil Electrónico":"N-2019012345","Denominación o razón social":"RECLUTAMIENTO LABORAL DEL NORTE, S. DE R.L. DE C.V.","RFC":"RLN200101XX0","Fecha de constitución":"01/01/2020","Accionistas":"LUIS TREVIÑO GARZA; LONE STAR STAFFING LLC","Administrador único":"LUIS TREVIÑO GARZA"}]],
+ netherlands:[
+  ["SAMPLE",{"KVK-nummer":"00000000","Enig aandeelhouder":"Tulp Invest B.V.","Bestuurder":"Example Trust Services B.V."}],
+  ["netherlands-kvk-ocr.txt",{"KVK-nummer":"00000000","RSIN":"000000000","Naam":"Polder Agri Holding B.V.","Datum oprichting":"09-02-2016","Bestuurder":"Example Trust Services B.V.","Commissaris":"P. Jansen","Gevolmachtigde":"J. de Vries"}]]};
+
+for(const [c,cases] of Object.entries(CASES))for(const [file,want] of cases)
+ test(`${c}: ${file}`,()=>{const p=page(c);const r=p.run(file==="SAMPLE"?p.cfg.SAMPLE:fx(file));
+  for(const [k,v] of Object.entries(want))assert.equal(r.fields[k],v,`${c} ${file}: field ${k}`);
+  // page footers ("Strana 1 od 2", "Pagina 2 di 3"...) are never read as a value
+  for(const v of Object.values(r.fields))assert.doesNotMatch(v,/^(strana|stranica|page|pagina|blad)\s*\d/i)});
+
+test("a paste from another country finds nothing",()=>{
+ assert.equal(page("netherlands").run(fx("italy-visura-pdf.txt")).count,0);
+ assert.equal(page("italy").run(fx("mexico-siger-boleta.txt")).count,0);
+});
