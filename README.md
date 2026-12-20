@@ -20,8 +20,16 @@ The whole site is plain HTML files. There is no build step and nothing to instal
 | `records-requests.html` | How to request records from another country |
 | `before-you-quote.html` | What to check before you quote a record |
 | `about.html` | About the project and contact |
+| `assets/site.css`, `assets/site.js` | Styles and a small script shared by every page |
+| `assets/country.css`, `assets/country.js` | Layout and drawing code shared by the four country pages. Each country page keeps only its own data. |
+| `assets/parser.js` | The "Paste a record" tool. It runs in the reader's browser; nothing is sent anywhere. |
+| `tests/` | Tests for "Paste a record", with invented sample pastes in `tests/fixtures/` |
 
 To view it on your own computer, download the files and open `index.html` in a web browser.
+
+To run the tests, install [Node.js](https://nodejs.org) (version 18 or newer) and run `node --test` in this folder.
+
+Facts that change often (portal logins, new laws, fees) are marked `RECHECK` in the page source. Search for that word before each review by a local expert.
 
 ## Corrections and requests
 
