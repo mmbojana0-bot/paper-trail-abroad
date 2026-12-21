@@ -16,8 +16,8 @@ const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
    spellings (AL), then the extra fields (EXTRA). */
 function fields(c){return c.D.map((d,i)=>({k:[d[0],...((c.AL||[])[i]||[])],name:d[0],ex:d[2],w:c.W[i]})).concat(c.EXTRA||[])}
 
-/* Leave out a part and it is not drawn: montenegro.html has no D (its sample record and
-   Paste a record are on montenegro-read.html).
+/* Leave out a part and it is not drawn: the country page has no D (its sample record
+   and Paste a record are on the "-read" page, for example italy-read.html).
    c = {R, L, D, W, LANG, G, T, S, AL, EXTRA, SAMPLE, on, sub, prim}
    R records, L leads, D sample lines, W accurate wording, G glossary, T traps, S worked example,
    on = sample line open at start, sub/prim = extra parser labels for this country. */

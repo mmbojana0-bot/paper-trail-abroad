@@ -16,7 +16,7 @@ The whole site is plain HTML files. There is no build step and nothing to instal
 |---|---|
 | `index.html` | Home page: what the guide is, how to use it, choose a country |
 | `montenegro.html`, `italy.html`, `mexico.html`, `netherlands.html` | Country guides |
-| `montenegro-read.html` | Montenegro: a company record line by line, and "Paste a record" (the other countries still have this on the country page) |
+| `montenegro-read.html`, `italy-read.html`, `mexico-read.html`, `netherlands-read.html` | A company record from that country, line by line, and "Paste a record" |
 | `start.html` | Other countries: where to start |
 | `records-requests.html` | How to request records from another country |
 | `before-you-quote.html` | What to check before you quote a record |

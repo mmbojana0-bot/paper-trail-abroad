@@ -23,7 +23,7 @@
 <a href="#access">Details: what you can and can't get →</a>
 </div>
 <h2>What do you have?</h2>
-<p class="note" style="margin:0 0 16px">Pick one to see your route. Already have a company record? <a href="#paste">Paste it and we explain each line</a>.</p>
+<p class="note" style="margin:0 0 16px">Pick one to see your route. Already have a company record? <a href="netherlands-read.html#paste">Paste it and we explain each line</a>.</p>
 <div class="leads" id="leads" role="group" aria-label="Your lead"></div>
 </div></section>
 
@@ -36,23 +36,7 @@
 <p class="note" style="margin:0 0 18px">Official sources first. Portals change: if a link breaks, search the institution's name in Dutch.</p>
 <div class="cards" id="cards"></div></div></details></div></section>
 
-<section class="fold" id="reader"><div class="wrap"><details><summary><h2>Read a record: a company extract, line by line</h2><span>A real-layout record explained line by line. You can also paste your own.</span></summary>
-<div class="fb"><p style="max-width:65ch;margin:0 0 18px">This is what a company page in the Dutch business register looks like, in Dutch. Tap a number to see what each line tells you, what it does not, and how to describe it accurately.</p>
-<div class="reader">
-<div class="doc" role="group" aria-label="Sample company register extract">
-<div class="dh"><b lang="nl">Uittreksel Handelsregister · KVK</b><small>Sample extract · invented company, real layout</small></div>
-<div id="docrows"></div>
-</div>
-<ol class="notes" id="notes" aria-live="polite"></ol>
-</div>
-<div class="paste" id="paste">
-<h3>Paste a record</h3>
-<p style="margin:6px 0 0;max-width:62ch">Found an extract of your own? Paste its text below. The tool spots the fields it knows and explains each one, with accurate wording for your story. It runs in your browser: nothing you paste is sent anywhere.</p>
-<label for="pin" class="note" style="display:block;margin-top:10px">Extract text</label>
-<textarea id="pin" spellcheck="false" placeholder="Paste the text of a company extract here"></textarea>
-<div class="bar"><button type="button" id="psample">Try the sample extract</button><button type="button" id="pclear">Clear</button><span class="note" id="pstat" aria-live="polite"></span></div>
-<div class="pout" id="pout"></div>
-</div><p style="margin:16px 0 0"><a href="before-you-quote.html">Before you quote a line from a record: when machine translation is enough →</a></p></div></details></div></section>
+<section class="fold" id="reader"><div class="wrap"><a class="row" id="paste" href="netherlands-read.html"><h2>Read a record: a company extract, line by line</h2><span>On its own page. You can also paste your own.</span></a></div></section>
 
 <section class="fold" id="glossary"><div class="wrap"><details><summary><h2>Words and mistakes to watch for</h2><span>A glossary with the closest U.S. idea, and six ways a Dutch record can fool you.</span></summary>
 <div class="fb"><h3 class="sub">Glossary, translated in context</h3>
@@ -70,7 +54,7 @@
 
 <footer class="band" id="about"><div class="wrap" style="max-width:760px"><p class="note">Prototype, December 2026. Not yet checked by local experts or a lawyer. Always confirm in the official record before you publish. Accurate wording is a guide to precise reporting, not legal advice.</p><p><a href="about.html">About this guide</a> · <a href="about.html#form">Send a correction</a></p></div></footer>
 
-<script src="assets/parser.js"></script><script src="assets/country.js"></script>
+<script src="assets/country.js"></script>
 <script>{
 const R={
 kvk:{w:"“[Name] is listed as a director, according to the Dutch business register on [date].” Not “the owner”, unless the extract names a sole shareholder.",t:"Company register (KVK Business Register)",me:"Handelsregister · Kamer van Koophandel",url:"https://www.kvk.nl/en/",run:"Netherlands Chamber of Commerce (KVK)",tells:"Name, 8-digit KVK number, legal form, address, activities, board members and who can sign. A sole shareholder appears only if one owner holds all the shares.",cost:"A basic online search is free, but it does not show board members. A full extract costs €2.95 to view online, or €9.60 as an official certified PDF by email. You can pay by Visa or Mastercard, with no Dutch login. It can be ordered in English.",search:"Company name or KVK number.",warn:"If a B.V. has two or more shareholders, none of them are in the register. The shareholders' list is private, and the register of real owners (UBO register) is closed to the public."},
@@ -84,18 +68,7 @@ const L=[
 {id:"pr",b:"A property",s:"A farm, warehouse or apartment",go:["kad","kvk","jr"],st:["Order the ownership record from the Kadaster by address.","Read the owner and any mortgage.","If the owner is a B.V., look it up in the business register.","Follow the layers: sole shareholder, then annual accounts, then the parent."]},
 {id:"te",b:"A government contract",s:"A city, province or ministry tender",go:["ten","kvk","jr"],st:["Find the tender or award notice on TenderNed.","Note the winner's name and KVK number.","Look up the winner in the business register.","Check its annual accounts for the parent company."]},
 {id:"cs",b:"A court case",s:"A lawsuit, criminal case or bankruptcy",go:["rs","kvk"],st:["Search the published rulings by words, court and date.","Note the ECLI code: it is how you cite the ruling.","Check whether the ruling is final (onherroepelijk) or under appeal (hoger beroep).","For a bankruptcy, compare with the company's status in the business register."]}];
-const D=[
-["Naam","Polder Agri Holding B.V.","Company name. “B.V.” is the closest thing to an LLC. “Holding” in the name often means the firm only owns other firms."],
-["KVK-nummer","00000000","Chamber of Commerce number, 8 digits. It is the key: search by it from now on."],
-["Rechtsvorm","Besloten Vennootschap","Legal form: a private limited company (B.V.)."],
-["Datum oprichting","09-02-2016","Date of incorporation, day-month-year."],
-["Bezoekadres","Example Plaza 1, Rotterdam","Address. Many holding firms share one trust office address with hundreds of others."],
-["Enig aandeelhouder","Tulp Invest B.V.","Sole shareholder. Here it is another B.V.: one more layer. Open its extract next."],
-["Bestuurder","Example Trust Services B.V.","Board member. Here a trust office is the director: it manages firms for clients it does not name."],
-["Gevolmachtigde","J. de Vries","Authorized signatory. Can sign for the company. Not an owner."],
-["Activiteiten","SBI 64.21 Financiële holdings","Registered activity. “Financial holding” means the firm holds shares in other companies."]];
-const W=["“Polder Agri Holding B.V., a Dutch holding company”","Keep it in your notes to match documents. No need to publish it.","“a Dutch private limited company”","“set up in February 2016”","“registered at the offices of a trust company in Rotterdam”","“wholly owned by another Dutch company, Tulp Invest B.V.”. Not the real owner yet.","“managed by a trust company”. Never name a client you cannot prove.","“authorized to sign for the company”","“registered as a holding company”"];
-const LANG="nl",NOISE="";
+const LANG="nl";
 const G=[
 ["B.V.","LLC / private company","The most common company form. Says nothing about size.","Business register"],
 ["N.V.","Corporation","Often larger or listed companies.","Business register"],
@@ -135,7 +108,6 @@ const S=[
 ["Next layer","Tulp Invest's extract shows no shareholders at all: it has more than one, so the register names none."],
 ["Follow the accounts","Polder Agri's annual accounts list its group in the notes: the ultimate parent is registered in Cyprus. That is the next register to check."],
 ["Verify","Write what the records prove: the ranch is owned through two Dutch holding companies and a Cypriot parent. Ask the trust office for comment."]];
-const AL=[["Handelsnaam", "Statutaire naam", "Name"], ["KvK-nummer", "KVK number", "Kvk nummer", "Chamber of Commerce number"], ["Legal form"], ["Datum akte van oprichting", "Date of incorporation", "Oprichting"], ["Adres", "Vestigingsadres", "Visiting address", "Address"], ["Sole shareholder"], ["Bestuurders", "Board member", "Director"], ["Gevolmachtigden", "Authorised representative", "Authorized representative"], ["Activities", "SBI-code", "Activiteit"]],EXTRA=[{"k": ["RSIN"], "name": "RSIN", "ex": "Tax ID number for legal entities. Use it to match documents.", "w": "Keep it in your notes. No need to publish it."}, {"k": ["Raad van commissarissen", "Commissaris", "Commissarissen", "Supervisory board"], "name": "Commissaris", "ex": "Supervisory board member. Oversees the board. Not an owner.", "w": "“a member of the supervisory board”"}, {"k": ["Statutaire zetel", "Corporate seat"], "name": "Statutaire zetel", "ex": "The city named in the company's articles. It can differ from the real address.", "w": "“incorporated in [city]”"}],SAMPLE="Uittreksel Handelsregister Kamer van Koophandel\nKVK-nummer 00000000\nRechtspersoon\nRSIN 000000000\nRechtsvorm Besloten Vennootschap\nStatutaire naam Polder Agri Holding B.V.\nStatutaire zetel Rotterdam\nDatum akte van oprichting 09-02-2016\nBezoekadres Example Plaza 1, 3000AA Rotterdam\nActiviteiten SBI-code: 64.21 - Financiële holdings\nEnig aandeelhouder\nTulp Invest B.V.\nBestuurder\nExample Trust Services B.V.\nGevolmachtigde J. de Vries\nBlad 1 van 2";
-PTA.country({R,L,D,W,LANG,G,T,S,AL,EXTRA,SAMPLE,on:5});
+PTA.country({R,L,LANG,G,T,S});
 }</script><script data-goatcounter="https://papertrail-bm.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>
