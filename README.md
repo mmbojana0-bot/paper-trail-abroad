@@ -16,12 +16,13 @@ The whole site is plain HTML files. There is no build step and nothing to instal
 |---|---|
 | `index.html` | Home page: what the guide is, how to use it, choose a country |
 | `montenegro.html`, `italy.html`, `mexico.html`, `netherlands.html` | Country guides |
+| `montenegro-read.html` | Montenegro: a company record line by line, and "Paste a record" (the other countries still have this on the country page) |
 | `start.html` | Other countries: where to start |
 | `records-requests.html` | How to request records from another country |
 | `before-you-quote.html` | What to check before you quote a record |
 | `about.html` | About the project and contact |
 | `assets/site.css`, `assets/site.js` | Styles and a small script shared by every page |
-| `assets/country.css`, `assets/country.js` | Layout and drawing code shared by the four country pages. Each country page keeps only its own data. |
+| `assets/country.css`, `assets/country.js` | Layout and drawing code shared by the country pages. Each page keeps only its own data. |
 | `assets/parser.js` | The "Paste a record" tool. It runs in the reader's browser; nothing is sent anywhere. |
 | `tests/` | Tests for "Paste a record", with invented sample pastes in `tests/fixtures/` |
 

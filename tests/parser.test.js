@@ -14,7 +14,8 @@ function page(name){
  ctx.window=ctx;ctx.globalThis=ctx;vm.createContext(ctx);
  vm.runInContext(read("assets/parser.js"),ctx);vm.runInContext(read("assets/country.js"),ctx);
  let cfg;ctx.PTA.country=c=>{cfg=c};
- const html=read(name+".html");
+ // Montenegro keeps its sample record and paste data on a page of its own.
+ const html=read((name==="montenegro"?"montenegro-read":name)+".html");
  const m=html.match(/<script>\{\n([\s\S]*?PTA\.country\([\s\S]*?)\}<\/script>/);
  assert.ok(m,name+": inline data script not found");
  vm.runInContext("{"+m[1]+"}",ctx);

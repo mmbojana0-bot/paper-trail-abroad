@@ -17,12 +17,10 @@ a{color:var(--blue)}
 .nav a{flex:none;text-decoration:none;color:var(--ink);padding:10px 14px;border-radius:6px;font-weight:500}.nav a:hover{background:var(--zone)}
 @media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
 html{scroll-padding-top:72px}
-.finder{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:start}
-@media(max-width:800px){.finder{grid-template-columns:minmax(0,1fr)}}
 .leads{display:grid;gap:8px}
 .leads button{all:unset;cursor:pointer;display:block;padding:14px 16px;border:1px solid var(--line);border-radius:8px;min-height:44px;background:var(--bg)}
 .leads button b{display:block;font-size:17px}.leads button span{color:var(--soft);font-size:14px}
-.leads button[aria-pressed=true]{border-color:var(--blue);background:var(--zone);box-shadow:inset 4px 0 0 var(--blue)}
+.leads button[aria-expanded=true]{border-color:var(--blue);background:var(--zone);box-shadow:inset 4px 0 0 var(--blue)}
 .leads button:focus-visible,input:focus-visible,.mk:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .route{border:1px solid var(--line);border-radius:10px;background:var(--zone);padding:22px;position:relative}
 .route ol{margin:12px 0 0;padding-left:22px}.route li{margin:8px 0}
@@ -93,3 +91,15 @@ footer{border-top:1px solid var(--line)}
 .nav:has(.g) a{padding:8px 9px;font-size:15px}
 @media(min-width:900px){.nav:has(.g){flex-wrap:wrap;row-gap:2px}}
 .paste textarea[hidden]{display:none}
+/* Phones: one Menu button instead of two rows of links */
+.menu{display:none}
+@media(max-width:700px){.js .menu{display:block;font:500 15px "IBM Plex Sans",sans-serif;min-height:44px;padding:8px 14px;border:1px solid #8fa3c8;border-radius:8px;background:none;color:#fff;cursor:pointer}
+.js .menu::before{content:"☰";margin-right:8px}.js .menu[aria-expanded=true]::before{content:"✕"}
+.js .site nav{display:none}.js .menu[aria-expanded=true]+nav{display:grid;width:100%;padding-bottom:6px}.js .site nav a{padding:12px}}
+.menu:focus-visible{outline:3px solid #ff7a6e;outline-offset:2px}
+/* Start here: country cards that open on tap */
+.tap{align-items:start}.tap summary{list-style:none;cursor:pointer;position:relative;background:var(--zone);padding:16px 56px 16px 18px}
+.tap summary::-webkit-details-marker{display:none}.tap summary p{margin:6px 0 0;color:var(--soft);font-size:15px}
+.tap summary::after{content:"+";position:absolute;right:18px;top:12px;font:600 28px/1 "IBM Plex Sans Condensed",sans-serif;color:var(--blue)}
+.tap [open] summary::after{content:"–"}.tap [open] summary{border-bottom:1px solid var(--line)}
+.tap summary:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
