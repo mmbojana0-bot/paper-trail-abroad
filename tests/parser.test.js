@@ -59,3 +59,12 @@ test("a paste from another country finds nothing",()=>{
  assert.equal(page("netherlands").run(fx("italy-visura-pdf.txt")).count,0);
  assert.equal(page("italy").run(fx("mexico-siger-boleta.txt")).count,0);
 });
+
+// Browsers may keep old copies of files in assets/. The ?v= in each link is made from the file's
+// content, so a changed file gets a new link and nobody sees a new page with an old style.
+test("asset links carry the current version",()=>{
+ const hash=f=>require("crypto").createHash("sha256").update(fs.readFileSync(path.join(ROOT,"assets",f))).digest("hex").slice(0,8);
+ for(const page of fs.readdirSync(ROOT).filter(f=>f.endsWith(".html")))
+  for(const m of read(page).matchAll(/"assets\/([\w.]+)(?:\?v=(\w+))?"/g))
+   assert.equal(m[2],hash(m[1]),`${page}: link assets/${m[1]} as assets/${m[1]}?v=${hash(m[1])}`);
+});

@@ -30,6 +30,8 @@ To view it on your own computer, download the files and open `index.html` in a w
 
 To run the tests, install [Node.js](https://nodejs.org) (version 18 or newer) and run `node --test` in this folder.
 
+After you change a file in `assets/`, update its `?v=` number in the pages, or returning visitors may get the old file. `node --test` tells you the right number.
+
 Facts that change often (portal logins, new laws, fees) are marked `RECHECK` in the page source. Search for that word before each review by a local expert.
 
 ## Corrections and requests
