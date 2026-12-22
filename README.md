@@ -27,6 +27,7 @@ The whole site is plain HTML files. There is no build step and nothing to instal
 | `assets/letter.js` | The sample request letter on `records-requests.html` |
 | `assets/parser.js` | The "Paste a record" tool. It runs in the reader's browser; nothing is sent anywhere. |
 | `tests/` | Tests for "Paste a record", with invented sample pastes in `tests/fixtures/` |
+| `scripts/check-links.mjs` | Opens every outside link and lists the ones that do not work. GitHub runs it every Monday (`.github/workflows/link-check.yml`) and opens an issue if something needs a look. |
 
 To view it on your own computer, download the files and open `index.html` in a web browser.
 
