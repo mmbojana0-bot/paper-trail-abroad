@@ -88,6 +88,17 @@ test("wording: dates that are missing, impossible or more than one stay blank",(
  assert.equal(P.wording(w,"09-02-2016"),"“set up in February 2016”");
  for(const v of ["","unknown","31/02/2020","13/13/2020","01/02/2020 - 05/06/2021"])assert.equal(P.wording(w,v),w,v);
 });
+// The layout of a full KVK extract, with invented names and numbers.
+test("netherlands: 'Enig aandeelhouder sedert' is a date, not a second owner",()=>{
+ const r=page("netherlands").run(fx("netherlands-kvk-full.txt"));
+ assert.equal(r.fields["Enig aandeelhouder"],"Tulp Invest B.V.");
+ assert.equal(r.fields["Enig aandeelhouder sedert"],"15-12-2023 (datum registratie: 15-12-2023)");
+ assert.match(r.say["Enig aandeelhouder sedert"],/since December 2023/);
+ assert.equal(r.fields["Bestuurder"],"Example Trust Services B.V.");
+ assert.match(r.say["Statutaire zetel"],/registered seat in \[city\]/);
+ const two=page("netherlands").run("Enig aandeelhouder sedert 27-08-2024 (datum registratie: 03-09-2024)");
+ assert.match(two.say["Enig aandeelhouder sedert"],/\[month year\]/,"two different months: the blank stays");
+});
 test("under a date, 'Domicilio' starts a new field",()=>{
  const r=page("mexico").run("Fecha de constitución\n03/11/2008\nDomicilio\nMonterrey, Nuevo León");
  assert.equal(r.fields["Fecha de constitución"],"03/11/2008");assert.equal(r.fields["Domicilio"],"Monterrey, Nuevo León");
