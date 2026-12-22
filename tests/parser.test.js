@@ -20,7 +20,7 @@ function page(name){
  assert.ok(m,name+": inline data script not found");
  vm.runInContext("{"+m[1]+"}",ctx);
  const P=ctx.PTA.fields(cfg);
- return {cfg,P,run:t=>{const r=ctx.PTA.parseText(t,P,{sub:cfg.sub,prim:cfg.prim});const o={};for(const x of r.out)o[P[x.i].name]=x.v;return {fields:o,count:r.out.length,total:r.total}}};
+ return {cfg,P,run:t=>{const r=ctx.PTA.parseText(t,P,{sub:cfg.sub,prim:cfg.prim});const o={};const say={};for(const x of r.out){o[P[x.i].name]=x.v;say[P[x.i].name]=ctx.PTA.wording(P[x.i].w,x.v)}return {fields:o,say,labels:r.out.map(x=>x.l),count:r.out.length,total:r.total}}};
 }
 const fx=f=>fs.readFileSync(path.join(__dirname,"fixtures",f),"utf8");
 
@@ -58,6 +58,39 @@ for(const [c,cases] of Object.entries(CASES))for(const [file,want] of cases)
 test("a paste from another country finds nothing",()=>{
  assert.equal(page("netherlands").run(fx("italy-visura-pdf.txt")).count,0);
  assert.equal(page("italy").run(fx("mexico-siger-boleta.txt")).count,0);
+});
+
+// The notes under a pasted record must be true for any company. They once repeated the sample's own
+// facts (its owner, its date), so a real record got a false sentence next to it.
+for(const c of Object.keys(CASES))test(`${c}: notes for pasted records never repeat the sample's facts`,()=>{
+ const {cfg,P:fields}=page(c);
+ assert.equal(cfg.PX.length,cfg.D.length,"one PX entry for each sample line");
+ const months=/\b(January|February|March|April|May|June|July|August|September|October|November|December)\b|\b(19|20)\d\d\b/;
+ const sample=new Set(cfg.D.flatMap(d=>d[1].match(/\p{Lu}[\p{L}]{3,}/gu)||[]));
+ for(const known of ["Besloten","Vennootschap","Financiële","Holding","Notario","Público","Mexico","Aktivan"])sample.delete(known);
+ for(const f of fields){const text=f.ex+" "+f.w;
+  assert.doesNotMatch(text,months,`${f.name}: a date from the sample`);
+  for(const w of sample)assert.ok(!text.includes(w)||(c==="italy"&&w==="Milano"),`${f.name}: "${w}" comes from the sample`);
+  assert.doesNotMatch(text,/\bHere (it|the|a)\b|Another company holds|holding 100%|with 100%/,`${f.name}: speaks about one record`)}
+});
+test("a pasted record gets its own date, and blanks for everything else",()=>{
+ const it=page("italy").run("Data atto di costituzione 07/09/2021\nCapitale sociale 50.000,00\nConsiglio di amministrazione\nBIANCHI LUCA\nSoci\nBIANCHI LUCA 60%\nVERDI ANNA 40%");
+ assert.equal(it.say["Data atto di costituzione"],"“incorporated in September 2021”");
+ assert.match(it.say["Soci"],/\[name\]/);assert.match(it.say["Capitale sociale"],/€\[amount\]/);
+ assert.ok(it.labels.includes("Consiglio di amministrazione"),"the label is shown as pasted, not as 'sole director'");
+ const me=page("montenegro").run("Osnivač: Petar Petrović, udio 50%\nDatum registracije: 01.02.2020.");
+ assert.match(me.say["Osnivač"],/\[name\]/);assert.match(me.say["Datum registracije"],/February 2020/);
+ const nl=page("netherlands").run("Rechtsvorm Eenmanszaak\nBestuurder Jansen, Pieter");
+ assert.match(nl.say["Rechtsvorm"],/only if/);assert.match(nl.say["Bestuurder"],/its director, \[name\]/);
+});
+test("wording: dates that are missing, impossible or more than one stay blank",()=>{
+ const w="“set up in [month year]”";
+ assert.equal(P.wording(w,"09-02-2016"),"“set up in February 2016”");
+ for(const v of ["","unknown","31/02/2020","13/13/2020","01/02/2020 - 05/06/2021"])assert.equal(P.wording(w,v),w,v);
+});
+test("under a date, 'Domicilio' starts a new field",()=>{
+ const r=page("mexico").run("Fecha de constitución\n03/11/2008\nDomicilio\nMonterrey, Nuevo León");
+ assert.equal(r.fields["Fecha de constitución"],"03/11/2008");assert.equal(r.fields["Domicilio"],"Monterrey, Nuevo León");
 });
 
 // Browsers may keep old copies of files in assets/. The ?v= in each link is made from the file's
