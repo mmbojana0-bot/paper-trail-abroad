@@ -9,14 +9,38 @@ const ROOT=path.join(path.dirname(fileURLToPath(import.meta.url)),"..");
 
 // Official sites that turn away automatic visitors or visitors from some countries.
 // A refusal or no answer from them is normal. A "page not found" is still reported as broken.
-const KNOWN_TO_REFUSE=[];
+const KNOWN_TO_REFUSE=[
+ "www.italgiure.giustizia.it", // Italy: Supreme Court rulings
+ "ekatastar.me", // Montenegro: property
+ "sudovi.me", // Montenegro: courts
+ "uitspraken.rechtspraak.nl", // The Netherlands: court rulings
+ "gijn.org",
+ "www.gsxt.gov.cn", // China: companies
+ "egrul.nalog.ru", // Russia: companies
+ "efiling.drcor.mcit.gov.cy" // Cyprus: companies
+];
 
-// Technical addresses in the page code. Readers never open them.
-const SKIP=/^https:\/\/(fonts\.(googleapis|gstatic)\.com|papertrail-bm\.goatcounter\.com|github\.com\/[^/]+\/[^/]+\/issues\/new)/;
+// Technical addresses in the page code, and our own sites: Cloudflare refuses automatic visitors there.
+// Links between our own pages are checked in the files instead: see missingPages.
+const SKIP=/^https:\/\/(([\w-]+\.)?bojanamitrovic\.com|fonts\.(googleapis|gstatic)\.com|papertrail-bm\.goatcounter\.com|github\.com\/[^/]+\/[^/]+\/issues\/new)/;
 
 export function linksIn(html){
  const found=html.match(/https?:\/\/[^\s"'<>)\\]+/g)||[];
  return [...new Set(found.map(u=>u.replace(/&amp;/g,"&").replace(/#.*$/,"").replace(/[.,;:”]+$/,"")))].filter(u=>!SKIP.test(u));
+}
+
+// Links between our own pages that point to a page or a section that does not exist.
+export function missingPages(pages,exists){
+ const bad=[];
+ for(const [f,html] of Object.entries(pages))
+  for(const [,href] of html.matchAll(/href="([^"$]+)"/g)){
+   if(/^([a-z]+:|\/\/)/i.test(href))continue;
+   const [,file,hash]=/^\/?([^?#]*)(?:\?[^#]*)?#?(.*)$/.exec(href);
+   const to=file||(href.startsWith("/")?"index.html":f);
+   if(!exists(to))bad.push(`${href} in ${f}`);
+   else if(hash&&pages[to]&&!/^(rec|lead)-/.test(hash)&&!pages[to].includes(`id="${hash}"`))bad.push(`${href} in ${f}`);
+  }
+ return [...new Set(bad)];
 }
 
 // ok: it opened. broken: the page or the whole site is gone. unsure: a person has to look.
@@ -47,7 +71,7 @@ async function check(url){
  return {url,...r,verdict:judge(r)};
 }
 
-function report(results,where){
+function report(results,where,missing){
  const line=r=>`- ${r.url}\n  - Answer: ${r.status||r.code}. On: ${where.get(r.url).join(", ")}`;
  const known=r=>KNOWN_TO_REFUSE.includes(new URL(r.url).hostname);
  const broken=results.filter(r=>r.verdict==="broken");
@@ -55,20 +79,20 @@ function report(results,where){
  const usual=results.filter(r=>r.verdict==="unsure"&&known(r));
  const part=(title,text,list)=>list.length?`\n## ${title} (${list.length})\n${text}\n\n${list.map(line).join("\n")}\n`:"";
  const md=`Checked ${results.length} links on ${new Date().toISOString().slice(0,10)}. ${results.filter(r=>r.verdict==="ok").length} opened.\n`
+  +(missing.length?`\n## Broken links between our own pages (${missing.length})\n${missing.map(m=>`- ${m}`).join("\n")}\n`:"")
   +part("Broken","The page or the site is gone. Find the new address on the institution's website and change it.",broken)
   +part("Open these by hand","The site did not let the automatic check in. It may still work in your browser.",look)
   +part("Refused, as usual","These sites always turn away automatic visitors. Check them by hand twice a year.",usual);
- return {md,problems:broken.length+look.length};
+ return {md,problems:missing.length+broken.length+look.length};
 }
 
 if(process.argv[1]===fileURLToPath(import.meta.url)){
  const where=new Map();
- for(const f of fs.readdirSync(ROOT).filter(f=>f.endsWith(".html")))
-  for(const u of linksIn(fs.readFileSync(path.join(ROOT,f),"utf8")))where.set(u,[...(where.get(u)||[]),f]);
- for(const [,u] of fs.readFileSync(path.join(ROOT,"sitemap.xml"),"utf8").matchAll(/<loc>([^<]+)<\/loc>/g))
-  if(!where.has(u))where.set(u,["sitemap.xml"]);
+ const pages=Object.fromEntries(fs.readdirSync(ROOT).filter(f=>f.endsWith(".html")).map(f=>[f,fs.readFileSync(path.join(ROOT,f),"utf8")]));
+ for(const [f,html] of Object.entries(pages))
+  for(const u of linksIn(html))where.set(u,[...(where.get(u)||[]),f]);
  const results=await Promise.all([...where.keys()].map(check));
- const {md,problems}=report(results,where);
+ const {md,problems}=report(results,where,missingPages(pages,p=>fs.existsSync(path.join(ROOT,p))));
  console.log(md);
  if(process.argv[2])fs.writeFileSync(process.argv[2],md);
  if(process.env.GITHUB_OUTPUT)fs.appendFileSync(process.env.GITHUB_OUTPUT,`problems=${problems}\n`);
