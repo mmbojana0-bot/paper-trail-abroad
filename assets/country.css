@@ -31,3 +31,20 @@
 @media(min-width:801px){.leads{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:repeat(5,auto) 1fr;column-gap:24px}
 .leads button{grid-column:1}.leads .route{grid-column:2;grid-row:1/span 6}
 .route.hint{display:grid;place-items:center;border-style:dashed;background:none;color:var(--soft)}}
+/* Record cards: button, labels, what stays in view */
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}.tag{font-size:14px;font-weight:600;padding:2px 10px;border-radius:99px;border:1px solid var(--line);background:var(--bg)}
+.t-F{color:light-dark(#17663a,#7fd6a0)}.t-P{color:light-dark(#7a4a00,#f2c062)}.t-L{color:var(--red)}
+.open{display:block;text-align:center;padding:12px 14px;margin:0 0 16px;border-radius:8px;background:light-dark(#1f3a8a,#8fb0ff);color:light-dark(#fff,#0e1420);font-weight:600;text-decoration:none;overflow-wrap:anywhere}
+.nosite{margin:0 0 14px;color:var(--soft)}
+.card .warn,.card .watch,.card .say{margin-top:14px;padding:12px 14px;font-size:16px;background:var(--zone);border-radius:8px}
+.card .warn{border-left:3px solid var(--red)}.card .watch{border-left:3px solid var(--soft)}.card .say{border-left:3px solid var(--blue)}
+.card .warn>b,.card .watch>b,.card .say>b{display:block;margin-bottom:2px}.card .say p{margin:0 0 10px}
+.extra{margin-top:14px;border-top:1px solid var(--line)}.fold .extra summary{display:flex;justify-content:space-between;align-items:center;padding:12px 0;font-weight:600;color:var(--blue)}
+.fold .extra summary::after,.fold details[open] .extra summary::after{content:"+";width:auto;height:auto;border:0;font-size:24px}.fold details.extra[open] summary::after{content:"–"}
+.tell{margin:8px 0 0;font-size:15px}
+.more .btn{margin-top:14px}
+/* Read a record: tap a line */
+.doc .row{cursor:pointer}.inl{display:none}
+.own{margin:28px 0 0;padding:18px;border:1px solid var(--line);border-radius:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px 28px;align-items:center;max-width:860px}.own svg{width:100%;max-width:380px}
+@media(max-width:860px){.notes{display:none}.inl.on{display:block;padding:12px 14px;margin:4px 0 8px;border-left:3px solid var(--red);background:var(--bg);border-radius:0 8px 8px 0}.inl p{margin:0}.inl .safe{margin-top:6px}}
+@media print{.notes{display:grid!important}.inl{display:none!important}}

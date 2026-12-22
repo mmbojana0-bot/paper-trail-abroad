@@ -37,29 +37,56 @@ function country(c){
    if(!open){route.textContent="Your route shows here.";return}
    const y=b.getBoundingClientRect().top;
    b.after(route);
-   route.innerHTML=`<h3>Route: ${l.b.toLowerCase()}</h3><div class="where">${l.go.map((g,i)=>`<a class="chip${i?"":" r"}" href="#rec-${g}">${i?"Then: ":"Start: "}${R[g].t}</a>`).join("")}</div><ol>${l.st.map(s=>`<li>${s}</li>`).join("")}</ol>`;
+   route.innerHTML=`<h3>Route: ${l.b.toLowerCase()}</h3><div class="where">${l.go.map((g,i)=>`<a class="chip${i?"":" r"}" href="#rec-${g}">${i?"Then: ":"Start: "}${R[g].t}</a>`).join("")}</div><ol class="ticks">${l.st.map(s=>`<li><label><input type="checkbox"> <span>${s}</span></label></li>`).join("")}</ol><p class="note">Your ticks stay in this browser.</p>`;
+   PTA_ticks(route,box.dataset.country+"-"+l.id);
    // A route that closed above must not push the tapped button off the screen.
    scrollBy(0,b.getBoundingClientRect().top-y)});
+  // A link such as netherlands.html#lead-pr opens that route.
+  const from=()=>{const m=/^#lead-(\w+)$/.exec(location.hash),b=m&&box.querySelector(`[data-id="${m[1]}"]`);if(b&&b.getAttribute("aria-expanded")!=="true"){b.click();b.scrollIntoView()}};
+  addEventListener("hashchange",from);from();
+  // On paper there is nothing to tap, so all routes are printed.
+  box.insertAdjacentHTML("afterend",`<div class="onlyprint">${L.map(l=>`<h3>${l.b}</h3><p>${l.go.map(g=>R[g].t).join(", then ")}</p><ol>${l.st.map(s=>`<li>${s}</li>`).join("")}</ol>`).join("")}</div>`);
  }
 
- // The records to know
- if(R)$("#cards").innerHTML=Object.entries(R).map(([k,r])=>`<article class="card" id="rec-${k}"><header><h3>${r.t}</h3><small lang="${LANG}">${r.me}</small></header><div class="b"><dl><dt>Run by</dt><dd>${r.run}</dd><dt>Tells you</dt><dd>${r.tells}</dd><dt>Search by</dt><dd>${r.search}</dd><dt>Cost</dt><dd>${r.cost}</dd><dt>Go to</dt><dd>${r.url?`<a href="${r.url}">${r.url.replace(/^https:\/\/(www\.)?/,"").replace(/\/.*/,"")}</a>`:"The body's own website"}</dd></dl><div class="warn">${r.warn}</div>${r.w?`<p class="safe"><b>Accurate wording:</b> ${r.w}</p>`:""}${r.down?`<div class="down">${r.down}</div>`:""}</div></article>`).join("");
+ // The records to know. The essentials stay in view; the rest is under More details.
+ if(R){
+  const box=$("#cards"),page=box.dataset.page;
+  const host=u=>u.replace(/^https:\/\/(www\.)?/,"").replace(/\/.*/,"");
+  box.innerHTML=Object.entries(R).map(([k,r])=>`<article class="card" id="rec-${k}"><header><h3>${r.t}</h3><small lang="${LANG}">${r.me}</small><p class="tags">${r.tags.map(t=>`<span class="tag t-${t[0]}">${t==="Local ID"?"Local ID needed":t}</span>`).join("")}</p></header><div class="b">
+${r.url?`<a class="open" href="${r.url}">Open ${host(r.url)} ↗</a>`:'<p class="nosite">No single website. See “Search by” below.</p>'}
+<dl><dt>Tells you</dt><dd>${r.tells}</dd><dt>Search by</dt><dd>${r.search}</dd><dt>Cost</dt><dd>${r.c}</dd></dl>
+<div class="warn"><b>What it does NOT prove</b>${r.np}</div>
+<div class="watch"><b>Watch out</b>${r.warn}</div>
+<div class="say"><b>Accurate wording</b><p>${r.w}</p><button type="button" class="btn sm noprint" data-copy="${k}">Copy</button> <span class="note" role="status"></span></div>
+<details class="extra"><summary>More details</summary><dl><dt>Run by</dt><dd>${r.run}</dd><dt>Cost in full</dt><dd>${r.cost}</dd></dl>${r.down?`<div class="down">${r.down}</div>`:""}</details>
+<p class="tell noprint"><a href="about.html?page=${encodeURIComponent(page)}&record=${encodeURIComponent(r.t)}#form">Not working? Tell us</a></p></div></article>`).join("");
+  // Copy only the sentence in quotes, without our advice around it.
+  box.addEventListener("click",e=>{const b=e.target.closest("[data-copy]");if(!b)return;const w=R[b.dataset.copy].w,m=/“([^”]*)”/.exec(w);PTA_copy(m?m[1]:w,b.nextElementSibling)});
+ }
 
  // Read a record, line by line, and Paste a record
  if(D){
+ // On phones the note opens under the tapped line; on wide screens all notes sit beside the record.
  let on=c.on||0;
- function drawDoc(){$("#docrows").innerHTML=D.map((d,i)=>`<div class="row"><button type="button" class="mk" data-i="${i}" aria-pressed="${i===on}" aria-label="Explain line ${i+1}: ${esc(d[0])}">${i+1}</button><span class="k" lang="${LANG}">${esc(d[0])}</span><span class="v" lang="${LANG}">${esc(d[1])}</span></div>`).join("");
-  $("#notes").innerHTML=D.map((d,i)=>`<li class="${i===on?"on":""}"${i===on?' aria-current="true"':""}><span class="n">${i+1}</span><div><p><b lang="${LANG}">${esc(d[0])}</b>: ${esc(d[2])}</p><p class="safe"><b>Accurate wording:</b> ${esc(W[i])}</p></div></li>`).join("")}
- $("#docrows").addEventListener("click",e=>{const b=e.target.closest(".mk");if(!b)return;on=+b.dataset.i;drawDoc();const li=$("#notes").children[on];if(li&&matchMedia("(max-width:860px)").matches)li.scrollIntoView({block:"nearest",behavior:"smooth"})});
- drawDoc();
+ const note=i=>`<p><b lang="${LANG}">${esc(D[i][0])}</b>: ${esc(D[i][2])}</p><p class="safe"><b>Accurate wording:</b> ${esc(W[i])}</p>`;
+ $("#docrows").innerHTML=D.map((d,i)=>`<div class="row" data-i="${i}"><button type="button" class="mk" aria-controls="n${i}" aria-label="Explain line ${i+1}: ${esc(d[0])}">${i+1}</button><span class="k" lang="${LANG}">${esc(d[0])}</span><span class="v" lang="${LANG}">${esc(d[1])}</span></div><div class="inl" id="n${i}">${note(i)}</div>`).join("");
+ $("#notes").innerHTML=D.map((d,i)=>`<li><span class="n">${i+1}</span><div>${note(i)}</div></li>`).join("");
+ function mark(){document.querySelectorAll("#docrows .row").forEach((r,i)=>{r.classList.toggle("on",i===on);r.firstChild.setAttribute("aria-expanded",String(i===on));r.nextElementSibling.classList.toggle("on",i===on);$("#notes").children[i].classList.toggle("on",i===on)})}
+ $("#docrows").addEventListener("click",e=>{const r=e.target.closest(".row");if(!r)return;const i=+r.dataset.i,y=r.getBoundingClientRect().top;on=on===i?-1:i;mark();
+  // Closing a note above must not move the tapped line.
+  scrollBy(0,r.getBoundingClientRect().top-y)});
+ mark();
 
  // Paste a record
  const P=fields(c),opt={sub:c.sub,prim:c.prim};
+ let last=[];
  function parse(){const r=PTA.parseText($("#pin").value,P,opt);
   $("#pout").innerHTML=r.out.map(o=>{const p=P[o.i];return `<div class="hit"><b lang="${LANG}">${esc(p.name)}</b><div class="src" lang="${LANG}">${esc(o.v||"(no value found)")}</div><p>${esc(p.ex)}</p><p class="safe"><b>Accurate wording:</b> ${esc(p.w)}</p></div>`}).join("");
+  last=r.out;$("#pcopy").hidden=!r.out.length;
   $("#pstat").textContent=!r.total?"":r.out.length?`Found ${r.out.length} known fields in ${r.total} lines. Page headers, footers and unknown lines are left out.`:"No known fields found. Paste the text of a company extract from this country. If you copied it from a PDF, paste it into a plain text editor first, then copy it again."}
  $("#pin").addEventListener("input",parse);
  $("#psample").addEventListener("click",()=>{$("#pin").value=c.SAMPLE;parse();$("#pin").focus()});
+ $("#pcopy").addEventListener("click",()=>PTA_copy(last.map(o=>{const p=P[o.i];return `${p.name}: ${o.v||"(no value found)"}\n${p.ex}\nAccurate wording: ${p.w}`}).join("\n\n")+"\n\nNotes from Paper Trail Abroad, "+location.origin+location.pathname+"\nPrototype: confirm in the official record before you publish.",$("#pstat")));
  const clr=$("#pclear");if(clr)clr.addEventListener("click",()=>{$("#pin").value="";parse();$("#pstat").textContent="Cleared.";$("#pin").focus()});
 
  }

@@ -23,6 +23,8 @@ The whole site is plain HTML files. There is no build step and nothing to instal
 | `about.html` | About the project and contact |
 | `assets/site.css`, `assets/site.js` | Styles and a small script shared by every page |
 | `assets/country.css`, `assets/country.js` | Layout and drawing code shared by the country pages. Each page keeps only its own data. |
+| `404.html` | Shown when an address does not exist |
+| `assets/letter.js` | The sample request letter on `records-requests.html` |
 | `assets/parser.js` | The "Paste a record" tool. It runs in the reader's browser; nothing is sent anywhere. |
 | `tests/` | Tests for "Paste a record", with invented sample pastes in `tests/fixtures/` |
 

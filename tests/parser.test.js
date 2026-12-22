@@ -65,6 +65,6 @@ test("a paste from another country finds nothing",()=>{
 test("asset links carry the current version",()=>{
  const hash=f=>require("crypto").createHash("sha256").update(fs.readFileSync(path.join(ROOT,"assets",f))).digest("hex").slice(0,8);
  for(const page of fs.readdirSync(ROOT).filter(f=>f.endsWith(".html")))
-  for(const m of read(page).matchAll(/"assets\/([\w.]+)(?:\?v=(\w+))?"/g))
+  for(const m of read(page).matchAll(/"\/?assets\/([\w.]+)(?:\?v=(\w+))?"/g))
    assert.equal(m[2],hash(m[1]),`${page}: link assets/${m[1]} as assets/${m[1]}?v=${hash(m[1])}`);
 });
