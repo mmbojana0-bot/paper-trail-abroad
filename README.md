@@ -45,6 +45,7 @@ Found an error, a broken link, or want a new country? Use the form at the bottom
 
 - **Written content** (guides, explanations, text): [Creative Commons Attribution 4.0 (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). You may reuse and adapt it, also commercially, if you credit "Paper Trail Abroad, Bojana Mitrović" and link to the site. Full text: [`LICENSE-CONTENT`](LICENSE-CONTENT).
 - **Code** (HTML structure, styles, scripts): [MIT License](LICENSE).
+- **Not included:** the author's portrait (`assets/bojana.jpg`). Please do not reuse it without her permission.
 
 ## Author
 
