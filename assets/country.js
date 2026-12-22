@@ -12,14 +12,15 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
 const $=s=>document.querySelector(s);
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-/* Turn a page's data into fields for the parser: each sample line (D) plus its other
-   spellings (AL), then the extra fields (EXTRA). */
-function fields(c){return c.D.map((d,i)=>({k:[d[0],...((c.AL||[])[i]||[])],name:d[0],ex:d[2],w:c.W[i]})).concat(c.EXTRA||[])}
+/* Turn a page's data into fields for the parser: the label of each sample line (D) plus its other
+   spellings (AL), then the extra fields (EXTRA). The texts come from PX, never from the sample's own
+   notes (D, W): those describe one invented company and would be false for the reader's record. */
+function fields(c){return c.D.map((d,i)=>({k:[d[0],...((c.AL||[])[i]||[])],name:d[0],...c.PX[i]})).concat(c.EXTRA||[])}
 
 /* Leave out a part and it is not drawn: the country page has no D (its sample record
    and Paste a record are on the "-read" page, for example italy-read.html).
-   c = {R, L, D, W, LANG, G, T, S, AL, EXTRA, SAMPLE, on, sub, prim}
-   R records, L leads, D sample lines, W accurate wording, G glossary, T traps, S worked example,
+   c = {R, L, D, W, PX, LANG, G, T, S, AL, EXTRA, SAMPLE, on, sub, prim}
+   R records, L leads, D sample lines, W accurate wording, PX general notes for pasted records, G glossary, T traps, S worked example,
    on = sample line open at start, sub/prim = extra parser labels for this country. */
 function country(c){
  const {R,L,D,W,LANG,G,T,S}=c;
@@ -81,12 +82,12 @@ ${r.url?`<a class="open" href="${r.url}">Open ${host(r.url)} ↗</a>`:'<p class=
  const P=fields(c),opt={sub:c.sub,prim:c.prim};
  let last=[];
  function parse(){const r=PTA.parseText($("#pin").value,P,opt);
-  $("#pout").innerHTML=r.out.map(o=>{const p=P[o.i];return `<div class="hit"><b lang="${LANG}">${esc(p.name)}</b><div class="src" lang="${LANG}">${esc(o.v||"(no value found)")}</div><p>${esc(p.ex)}</p><p class="safe"><b>Accurate wording:</b> ${esc(p.w)}</p></div>`}).join("");
+  $("#pout").innerHTML=r.out.map(o=>{const p=P[o.i];return `<div class="hit"><b lang="${LANG}">${esc(o.l)}</b><div class="src" lang="${LANG}">${esc(o.v||"(no value found)")}</div><p>${esc(p.ex)}</p><p class="safe"><b>Accurate wording:</b> ${esc(PTA.wording(p.w,o.v))}</p></div>`}).join("");
   last=r.out;$("#pcopy").hidden=!r.out.length;
-  $("#pstat").textContent=!r.total?"":r.out.length?`Found ${r.out.length} known fields in ${r.total} lines. Page headers, footers and unknown lines are left out.`:"No known fields found. Paste the text of a company extract from this country. If you copied it from a PDF, paste it into a plain text editor first, then copy it again."}
+  $("#pstat").textContent=!r.total?"":r.out.length?`Found ${r.out.length} known fields in ${r.total} lines. Page headers, footers and unknown lines are left out. The wording has blanks in [brackets]: fill them in from your record.`:"No known fields found. Paste the text of a company extract from this country. If you copied it from a PDF, paste it into a plain text editor first, then copy it again."}
  $("#pin").addEventListener("input",parse);
  $("#psample").addEventListener("click",()=>{$("#pin").value=c.SAMPLE;parse();$("#pin").focus()});
- $("#pcopy").addEventListener("click",()=>PTA_copy(last.map(o=>{const p=P[o.i];return `${p.name}: ${o.v||"(no value found)"}\n${p.ex}\nAccurate wording: ${p.w}`}).join("\n\n")+"\n\nNotes from Paper Trail Abroad, "+location.origin+location.pathname+"\nPrototype: confirm in the official record before you publish.",$("#pstat")));
+ $("#pcopy").addEventListener("click",()=>PTA_copy(last.map(o=>{const p=P[o.i];return `${o.l}: ${o.v||"(no value found)"}\n${p.ex}\nAccurate wording: ${PTA.wording(p.w,o.v)}`}).join("\n\n")+"\n\nNotes from Paper Trail Abroad, "+location.origin+location.pathname+"\nPrototype: confirm in the official record before you publish.",$("#pstat")));
  const clr=$("#pclear");if(clr)clr.addEventListener("click",()=>{$("#pin").value="";parse();$("#pstat").textContent="Cleared.";$("#pin").focus()});
 
  }
