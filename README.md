@@ -4,9 +4,9 @@
 
 **Status:** prototype. Local experts and a lawyer have not checked it yet. Always confirm in the official record before you publish.
 
-Paper Trail Abroad helps reporters at small local U.S. newsrooms follow a money or company trail into another country's public records. You do not need a translator, a lawyer or a research team.
+Paper Trail Abroad helps reporters at small local U.S. newsrooms follow a money or company trail into another country's public records. It is written for someone who works alone, with no translator, lawyer or research team at hand.
 
-The site walks you step by step: from the lead you have (a company name, a person, an address) to a real record in a foreign register. For each record it explains, in plain English, what the record means, what it does **not** prove, and what you can safely write.
+The site walks you step by step: from the lead you have (a company name, a person, an address) to a real record in a foreign register. For each record it explains, in plain English, what the record means and what it does **not** prove, and it suggests accurate wording. It is not legal advice.
 
 ## What is in this repository
 
