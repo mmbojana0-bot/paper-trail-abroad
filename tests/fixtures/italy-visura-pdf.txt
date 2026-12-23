@@ -11,9 +11,7 @@ Data atto di costituzione 12/03/2018
 Stato attivita' attiva
 Capitale sociale in Euro: 10.000,00
 Elenco soci
-cognome: ROSSI
-nome: MARIO
-quota: 50%
-Fiduciaria Nord S.p.A.
+ROSSI MARIO - quota 50%
+FIDUCIARIA NORD S.P.A. - quota 50%
 Amministratore unico   ROSSI MARIO
 Pagina 2 di 3

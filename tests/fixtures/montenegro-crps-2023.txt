@@ -1,0 +1,43 @@
+IZVOD IZ CENTRALNOG REGISTRA PRIVREDNIH
+SUBJEKATA UPRAVE PRIHODA I CARINA
+Registarski broj 5 - 0000000 / 005 Datum registracije: 14.05.2019.
+PIB: 03000000 Datum promjene podataka: 02.03.2023.
+DRUŠTVO SA OGRANIČENOM ODGOVORNOŠĆU "JADRAN KOST HOLDING" BUDVA
+Broj važeće registracije: /005
+Skraćeni naziv: JADRAN KOST HOLDING
+Telefon: +38200000000
+eMail: jadran@primjer.example
+Web adresa:
+Datum zaključivanja ugovora: 10.05.2019.
+Datum donošenja Statuta: 10.05.2019. Datum promjene Statuta:01.03.2023.
+Adresa glavnog mjesta poslovanja: PRIMJER BR.7 KOTOR
+Adresa za prijem službene pošte: PRIMJER BR.7 KOTOR
+Adresa sjedišta: MEDITERANSKA BB BUDVA
+Pretežna djelatnost: 6820 Iznajmljivanje i poslovanje sopstvenim nekretninama
+Obavljanje spoljno-trgovinskog poslovanja: DA
+Oblik svojine: Privatna
+Porijeklo kapitala: Mješoviti
+Upisani kapital: 2,00Euro (Novčani 2,00Euro, nenovčani 0,00Euro )
+OSNIVAČI:
+MARKO MARKOVIĆ 0000000000000 CRNA GORA
+Uloga: Osnivač
+Udio: 60% Adresa: IZMIŠLJENA BR.1 PODGORICA CRNA
+GORA
+JOHN SAMPLE 000000000 SAD
+Uloga: Osnivač
+Udio: 40% Adresa: EXAMPLE STREET 1 SAMPLETOWN SAD
+1/2
+LICA U DRUŠTVU:
+PETAR PETROVIĆ 0000000000000 CRNA GORA
+Adresa: IZMIŠLJENA BR.2 PODGORICA CRNA
+GORA
+Uloga: Izvršni direktor
+Ovlašćenja u prometu: Neograničeno ( )
+Ovlašćen da djeluje: POJEDINAČNO ( )
+ANA ANIĆ 0000000000000 CRNA GORA
+Adresa: IZMIŠLJENA BR.3 BUDVA CRNA GORA
+Uloga: Ovlašćeni zastupnik
+Ovlašćenja u prometu: Ograničeno ( )
+Ovlašćen da djeluje: KOLEKTIVNO ( )
+Izdato: 10.10.2023 godine u 11:32h
+2/2

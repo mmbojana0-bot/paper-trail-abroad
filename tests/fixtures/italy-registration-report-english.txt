@@ -1,0 +1,37 @@
+COMPANY REGISTRATION REPORT
+LAGO VERDE AGRICOLA
+S.R.L.
+AB1CD2
+SHORT PROFILE
+Legal form Limited liability company
+Fiscal code 00000000000
+VAT number 00000000000
+Registered address MILANO (MI) VIA ESEMPIO 1
+Registered e-mail
+address
+lagoverde@pec.example
+REA number MI - 0000000
+Registration date 20/03/2018
+Founding date 12/03/2018
+ECONOMIC ACTIVITY
+Activity status ACTIVE
+THE COMPANY IN FIGURES
+Share capital 10.000,00
+Shareholders 2
+Governors 1
+ 6 Shareholders and holders of other forms of rights to shares
+Ownership Shareholding
+Nominal shares: 6.000,00
+Currency: Euro
+Rights Holder: FIDUCIARIA NORD S.P.A.
+Fiscal code: 00000000001
+Type of rights: Ownership
+Ownership Shareholding
+Nominal shares: 4.000,00
+Currency: Euro
+Rights Holder: ROSSI MARIO
+Fiscal code: RSSMRA00A00A000A
+Type of rights: Ownership
+ 7 Company officials
+Fiscal code: RSSMRA00A00A000A
+Registration date: 12/07/2020

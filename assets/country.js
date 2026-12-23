@@ -17,11 +17,15 @@ const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
    notes (D, W): those describe one invented company and would be false for the reader's record. */
 function fields(c){return c.D.map((d,i)=>({k:[d[0],...((c.AL||[])[i]||[])],name:d[0],...c.PX[i]})).concat(c.EXTRA||[])}
 
+/* How the country's extracts are printed (READ in parser.js), plus the page's own extra labels. */
+function layout(c){return {...((PTA.READ||{})[c.read]||{}),...(c.sub?{sub:c.sub}:{}),...(c.prim?{prim:c.prim}:{})}}
+
 /* Leave out a part and it is not drawn: the country page has no D (its sample record
    and Paste a record are on the "-read" page, for example italy-read.html).
-   c = {R, L, D, W, PX, LANG, G, T, S, AL, EXTRA, SAMPLE, on, sub, prim}
+   c = {R, L, D, W, PX, LANG, G, T, S, AL, EXTRA, SAMPLE, on, read, sub, prim}
    R records, L leads, D sample lines, W accurate wording, PX general notes for pasted records, G glossary, T traps, S worked example,
-   on = sample line open at start, sub/prim = extra parser labels for this country. */
+   on = sample line open at start, read = the country's layout in parser.js (READ),
+   sub/prim = extra parser labels for this country. */
 function country(c){
  const {R,L,D,W,LANG,G,T,S}=c;
 
@@ -79,12 +83,12 @@ ${r.url?`<a class="open" href="${r.url}">Open ${host(r.url)} ↗</a>`:'<p class=
  mark();
 
  // Paste a record
- const P=fields(c),opt={sub:c.sub,prim:c.prim};
+ const P=fields(c),opt=layout(c);
  let last=[];
  function parse(){const r=PTA.parseText($("#pin").value,P,opt);
   $("#pout").innerHTML=r.out.map(o=>{const p=P[o.i];return `<div class="hit"><b lang="${LANG}">${esc(o.l)}</b><div class="src" lang="${LANG}">${esc(o.v||"(no value found)")}</div><p>${esc(p.ex)}</p><p class="safe"><b>Accurate wording:</b> ${esc(PTA.wording(p.w,o.v))}</p></div>`}).join("");
   last=r.out;$("#pcopy").hidden=!r.out.length;
-  $("#pstat").textContent=!r.total?"":r.out.length?`Found ${r.out.length} known fields in ${r.total} lines. Page headers, footers and unknown lines are left out. The wording has blanks in [brackets]: fill them in from your record.`:"No known fields found. Paste the text of a company extract from this country. If you copied it from a PDF, paste it into a plain text editor first, then copy it again."}
+  $("#pstat").textContent=!r.total?"":r.out.length?`Found ${r.out.length} known fields in ${r.total} lines. A field that repeats is shown once. Page headers and lines the tool does not know are left out, so read the full record too. The wording has blanks in [brackets]: fill them in from your record.`:"No known fields found. Paste the text of a company extract from this country. If you copied it from a PDF, paste it into a plain text editor first, then copy it again."}
  $("#pin").addEventListener("input",parse);
  $("#psample").addEventListener("click",()=>{$("#pin").value=c.SAMPLE;parse();$("#pin").focus()});
  $("#pcopy").addEventListener("click",()=>PTA_copy(last.map(o=>{const p=P[o.i];return `${o.l}: ${o.v||"(no value found)"}\n${p.ex}\nAccurate wording: ${PTA.wording(p.w,o.v)}`}).join("\n\n")+"\n\nNotes from Paper Trail Abroad, "+location.origin+location.pathname+"\nPrototype: confirm in the official record before you publish.",$("#pstat")));
@@ -105,5 +109,5 @@ ${r.url?`<a class="open" href="${r.url}">Open ${host(r.url)} ↗</a>`:'<p class=
  if(S)$("#steps").innerHTML=S.map((s,i)=>`<div class="s"><div class="n">${i+1}</div><div><h3>${s[0]}</h3><p style="margin:4px 0 0">${s[1]}</p></div></div>`).join("");
 }
 
-window.PTA=Object.assign(window.PTA||{},{country,fields,esc});
+window.PTA=Object.assign(window.PTA||{},{country,fields,layout,esc});
 })();
