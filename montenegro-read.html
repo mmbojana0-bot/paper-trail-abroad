@@ -36,7 +36,7 @@
 <h2>Paste a record</h2>
 <p style="margin:6px 0 0;max-width:62ch">Found an extract of your own? Paste its text below. The tool spots the fields it knows and explains each one, with accurate wording for your story. It runs in your browser: nothing you paste is sent anywhere.</p>
 <p class="note" style="margin:8px 0 0;max-width:62ch">Works with the register’s extract (“izvod”), in Latin or Cyrillic letters. In the PDF, select all the text, copy it and paste it here. A scan has no text to copy: run it through OCR (text recognition) first.</p>
-<p class="note" style="margin:6px 0 0;max-width:62ch">Records can print birth dates, home addresses and personal ID numbers (“JMBG”) next to names. Leave them out of your story.</p>
+<p class="note" style="margin:6px 0 0;max-width:62ch">Older extracts can print home addresses and personal ID numbers (“JMBG”) next to names. Leave them out of your story.</p>
 <label for="pin" class="note" style="display:block;margin-top:10px">Extract text</label>
 <textarea id="pin" spellcheck="false" placeholder="Paste the text of a company extract here"></textarea>
 <div class="bar"><button type="button" id="psample">Try the sample extract</button><button type="button" id="pclear">Clear</button><button type="button" id="pcopy" hidden>Copy my notes</button><span class="note" id="pstat" aria-live="polite"></span></div>
@@ -62,7 +62,7 @@ const D=[
 ["Status","Aktivan","Active. Watch for “u stečaju” (in bankruptcy) or “u likvidaciji” (being closed). Check the date of any status change."],
 ["Osnivač","Adriatic Line Investments d.o.o., Podgorica · udio 100%","Founder holding 100%. Here the founder is another company: open its page too. A founder is the registered member, not proof of the beneficial owner."],
 ["Izvršni direktor","Petar Petrović","Managing director. Often a hired manager or a local accountant with no stake. Report the role, not ownership."],
-["Ovlašćeno lice","Petar Petrović","Authorized signatory. Can sign contracts for the firm. Not an owner."],
+["Ovlašćeno lice","Petar Petrović","Authorized signatory. Can sign contracts for the firm. The role does not make them an owner."],
 ["Sjedište","Budva, Mediteranska bb","Registered seat. “bb” means no street number. Many firms can share one accountant's address: search the address too."],
 ["Posljednja promjena","02.03.2023.","Last change to the record. The page shows today's state only: ask for a historical extract to see who held the firm before this date."]];
 const W=["“Jadran Coast Holding d.o.o., a company registered in Budva”", "Keep it in your notes to match documents. No need to publish it.", "“set up in May 2019”", "“an active company, according to Montenegro’s business register”", "“its registered founder is Adriatic Line Investments”. Not “owned by”.", "“its director, Petar Petrović”. Not “its owner”.", "“authorized to sign for the company”", "“registered at an address in Budva”", "“the register entry was last changed in March 2023”"];
@@ -76,7 +76,7 @@ const PX=[
 {"ex": "The company's status. “Aktivan” means active, “u stečaju” means in bankruptcy, “u likvidaciji” means being closed. Check the date of any status change.", "w": "“an active company, according to Montenegro’s business register”, only if the line says “aktivan”."},
 {"ex": "The founders or members named in the register. Look for a percentage (“udio”) next to each name. If one of them is a company, open its page too. A registered founder is not proof of the beneficial owner (the real person behind the company).", "w": "“its registered founder is [name]”, or “its registered founders are [names]”. Not “owned by”.", "p": 1},
 {"ex": "Managing director. Often a hired manager or a local accountant with no stake. Report the role, not ownership.", "w": "“its director, [name]”. Not “its owner”.", "p": 1},
-{"ex": "Authorized signatory. Can sign contracts for the firm. Not an owner.", "w": "“authorized to sign for the company”", "p": 1},
+{"ex": "Authorized signatory. Can sign contracts for the firm. The role does not make them an owner.", "w": "“authorized to sign for the company”", "p": 1},
 {"ex": "Registered seat. “bb” means no street number. Many firms can share one accountant's address: search the address too.", "w": "“registered at an address in [city]”"},
 {"ex": "Last change to the record. The page shows today's state only: ask for a historical extract to see who held the firm before this date.", "w": "“the register entry was last changed in [month year]”", ok:/\d{4}/}];
 const LANG="sr-Latn",NOISE="Datum izdavanja izvoda: 03.12.2026.";
